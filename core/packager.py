@@ -160,7 +160,8 @@ class AddonPackager:
             
         # Standard Blender Extension naming format: add-on-{id}-v{version}.zip (with dashes)
         zip_filename = f"add-on-{addon_id.replace('_', '-')}-v{version}.zip"
-        target_zip_path = os.path.join(self.packages_dir, zip_filename)
+        target_zip_dir = os.path.join(self.packages_dir, addon_id)
+        target_zip_path = os.path.join(target_zip_dir, zip_filename)
         
         # Calculate source directory hash
         current_hash = calculate_folder_hash(source_path)
@@ -176,7 +177,7 @@ class AddonPackager:
         print(f"Packaging {addon['name']} ({addon_id}) version {version}...")
         
         try:
-            os.makedirs(self.packages_dir, exist_ok=True)
+            os.makedirs(target_zip_dir, exist_ok=True)
             
             # Pack files inside a subfolder matching the extension ID (Option 2 format)
             with zipfile.ZipFile(target_zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
@@ -196,7 +197,7 @@ class AddonPackager:
             self.cache[addon_id] = {
                 "hash": current_hash,
                 "version": version,
-                "zip_path": os.path.relpath(target_zip_path, self.packages_dir)
+                "zip_path": os.path.relpath(target_zip_path, self.packages_dir).replace('\\', '/')
             }
             self._save_cache()
             
