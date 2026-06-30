@@ -1,0 +1,386 @@
+{
+  "version": "v1",
+  "blocklist": [],
+  "data": [
+    {
+      "schema_version": "1.0.0",
+      "id": "bool_tool",
+      "name": "Bool Tool",
+      "tagline": "Quick boolean operations and tools for mesh modeling",
+      "version": "1.1.3",
+      "type": "add-on",
+      "maintainer": "Nika Kutsniashvili <nickberckley@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://github.com/nickberckley/bool_tool",
+      "copyright": [
+        "2024 Nika Kutsniashvili",
+        "2024 Vitor Balbio",
+        "2024 Mikhail Rachinskiy",
+        "2024 TynkaTopi",
+        "2024 Meta-Androcto",
+        "2024 Simon Appelt",
+        "2024 Pixivore",
+        "2024 Cedric LEPILLER",
+        "2024 Ted Milker",
+        "2024 Clarkx"
+      ],
+      "tags": [
+        "Modeling",
+        "Object"
+      ],
+      "archive_url": "./bool_tool-1.1.3.zip",
+      "archive_size": 56952,
+      "archive_hash": "sha256:13b406bb9b8daa15f2f65be142b00520fd841eaffdad20e8c985d77f5bcfc24b"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_toolskanvas",
+      "name": "K-Tools: Kanvas",
+      "tagline": "This is another extension",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "tags": [
+        "Animation",
+        "Sequencer"
+      ],
+      "archive_url": "./k_toolskanvas-1.0.0.zip",
+      "archive_size": 49799,
+      "archive_hash": "sha256:649d2d8cac24e87952f7fca08fafd8fc41240e2126d3e72322652b4c2e77b8fa"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_animation_retimer",
+      "name": "Animation Retimer",
+      "tagline": "An easier way to extend move ore remove gaps from your scene animation.",
+      "version": "1.1.1",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3d@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.5.0",
+      "website": "https://github.com/r-kez/k_tools_animation_retimer/tree/main",
+      "tags": [
+        "Animation"
+      ],
+      "archive_url": "./k_tools_animation_retimer-1.1.1.zip",
+      "archive_size": 16623,
+      "archive_hash": "sha256:25c8f342d71a0596ffcd3b53acfe61fd106d53be31bb35a7c49e5f5aa352e84a"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_calculate_volume",
+      "name": "K-Tools: Ghost Volume",
+      "tagline": "High-precision physical volume prototyping with Ghost Proxy technology",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://github.com/r-kez/k_tools_ghost_volume",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_calculate_volume-1.0.0.zip",
+      "archive_size": 24181,
+      "archive_hash": "sha256:c5a107f5c78af56e80d6e86c3d441f9ff683d91f9c3d5f19d477bc4c7f254aff"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_collection_helper",
+      "name": "K-Tools Collection Helper",
+      "tagline": "O don't know much about yet",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_collection_helper-1.0.0.zip",
+      "archive_size": 10193,
+      "archive_hash": "sha256:65749e03f784fba5b0376d9a576e4ff23774e664bbdb9eec3efd19ece557c587"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_color_by_collection",
+      "name": "K-Tools Color by Collection",
+      "tagline": "Set a different color for each Collection in the scene.",
+      "version": "1.0.5",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://extensions.blender.org/author/1636/",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_color_by_collection-1.0.5.zip",
+      "archive_size": 4552,
+      "archive_hash": "sha256:51e641431ed8807a002e66810c8ba6935c26e314fc5924ef1281a19bc43659d2"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_easy_material_replacer",
+      "name": "K-Tools Easy Material Replacer",
+      "tagline": "Batch replacement of materials of selected Objets.",
+      "version": "1.0.1",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
+      "tags": [
+        "Material"
+      ],
+      "archive_url": "./k_tools_easy_material_replacer-1.0.1.zip",
+      "archive_size": 26309,
+      "archive_hash": "sha256:da65a88e30365c70c23dce1b2445daeab8503c19344aab820a72ff41af8c4018"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_isolate_assistant",
+      "name": "K-Tools: Isolate Assistant",
+      "tagline": "Isolate collections or object types with ease",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_isolate_assistant-1.0.0.zip",
+      "archive_size": 15873,
+      "archive_hash": "sha256:dbaa76029dbfe57af16e1ae3701bfdfbc7d1a404c4b934cfe002d6c9c46883ea"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_lock_viewport_to_object",
+      "name": "K-Tools: Lock Viewport to Object",
+      "tagline": "Makes the Viewport Camera automatically follow a desired object.",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://extensions.blender.org/author/1636/",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_lock_viewport_to_object-1.0.0.zip",
+      "archive_size": 2739,
+      "archive_hash": "sha256:586b231e3439cb70e288c8b4de504c00b8304f358b55e21cd19e440dba5a79b6"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_lock_view_to_object",
+      "name": "K-Tools: Lock View to Object",
+      "tagline": "Make the Vewport Camera automatically follow a desired Moving Object",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k-tools-lock_to_object",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_lock_view_to_object-1.0.0.zip",
+      "archive_size": 2889,
+      "archive_hash": "sha256:35930b6f648876f7299932aaa179799ce03eadb4363d9dfc1086cae28cad51b2"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_mode_highlight",
+      "name": "K-Tools: Mode Highlight",
+      "tagline": "Automatically change the header color based on the current mode",
+      "version": "1.1.6",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_mode_highlight-1.1.6.zip",
+      "archive_size": 38875,
+      "archive_hash": "sha256:8396cfc95e9060881d1693dc163757855fcb3abd9064ea1622399c60e4262afd"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools: Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.3.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "Render"
+      ],
+      "archive_url": "./k_tools_render_preset_manager-1.3.0.zip",
+      "archive_size": 96109,
+      "archive_hash": "sha256:a496554b390accd59345a6a505dc1a11babb46e8ee91d872dbed17ede6378b5c"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_queue",
+      "name": "K-Tools: Render Queue",
+      "tagline": "Advanced batch render manager with per-sequence profiles, overrides, and native video output",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_queue",
+      "tags": [
+        "Render"
+      ],
+      "archive_url": "./k_tools_render_queue-1.0.0.zip",
+      "archive_size": 25899,
+      "archive_hash": "sha256:2d2eba14df380f3fb9131e769bec824f0e07c832325a5ef520105b4c73d3dbae"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_texture_map_loader",
+      "name": "K-Tools: Texture Map Loader",
+      "tagline": " An easy way to load Texture Sets in your Shader Material",
+      "version": "1.6.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_texture_map_loader",
+      "permissions": {
+        "files": "Load Node Groups from disk"
+      },
+      "tags": [
+        "Material"
+      ],
+      "archive_url": "./k_tools_texture_map_loader-1.6.0.zip",
+      "archive_size": 49117613,
+      "archive_hash": "sha256:43e5bc0f9eb89b568e1552f2bed9bd0ace7e2ee3c08b823718d00073b39d8896"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_velocity_path",
+      "name": "K-Tools: Velocity Path",
+      "tagline": "Displays the path and velocity of a desired object.",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://extensions.blender.org/author/1636/",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_velocity_path-1.0.0.zip",
+      "archive_size": 19383,
+      "archive_hash": "sha256:7e8acc427e0c2622daa041655b0dd4ebd1cdc42821aa13e4c582559e4a5e24e6"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_view_sync",
+      "name": "K-Tools: Sync | Lock Viewport",
+      "tagline": "Sync or Lock multiple viewports at once in real-time",
+      "version": "2.8.1",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/Sync-Lock_Viewport",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_view_sync-2.8.1.zip",
+      "archive_size": 67104,
+      "archive_hash": "sha256:906d74a58bb2012cd600434c8e1e75cacd223c95e5efa77ffb503ce76cae022b"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_visibility_check",
+      "name": "K-Tools: Visibility Check",
+      "tagline": "Check for mismatched objects in viewport and render view",
+      "version": "2.5.3",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://github.com/r-kez/k_tools_visibility_check/issues",
+      "tags": [
+        "3D View",
+        "Render"
+      ],
+      "archive_url": "./k_tools_visibility_check-2.5.3.zip",
+      "archive_size": 5402,
+      "archive_hash": "sha256:4bec60602cbec9b4c9896c75d7eb8ea534840703c3a1acf7a7e2e2fd244492f2"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "volume_packing",
+      "name": "Volume Packing",
+      "tagline": "This is another extension",
+      "version": "1.1.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "tags": [
+        "Animation",
+        "Sequencer"
+      ],
+      "archive_url": "./volume_packing-1.1.0.zip",
+      "archive_size": 19384,
+      "archive_hash": "sha256:14071f70f4a4e06e491d8fe56cf51cbd0be081a9765422bc165fe9d7aae63536"
+    }
+  ]
+}

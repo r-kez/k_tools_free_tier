@@ -7,7 +7,7 @@ class RepositoryGenerator:
         self.config_manager = config_manager
         self.config = config_manager.config
         self.packages_dir = config_manager.get_absolute_path(self.config["packages_dir"])
-        self.blender_path = self.config.get("blender_path", "blender")
+        self.blender_path = config_manager.get_blender_path()
         self.generate_html = self.config.get("generate_html", True)
 
     def generate_index(self):
@@ -27,10 +27,6 @@ class RepositoryGenerator:
         
         if self.generate_html:
             cmd.append("--html")
-            
-        # Resolve blender executable relative to root if needed
-        if self.blender_path != "blender" and not os.path.isabs(self.blender_path):
-            cmd[0] = self.config_manager.get_absolute_path(self.blender_path)
             
         print(f"Generating repository index via: {' '.join(cmd)}")
         

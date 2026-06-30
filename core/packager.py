@@ -108,28 +108,45 @@ class AddonPackager:
             print(f"Failed to save build cache: {e}", file=sys.stderr)
 
     def scan_addons(self):
-        """Scans the addons folder for subdirectories containing manifests."""
+        """Scans the addons folder for subdirectories containing manifests, up to depth 2."""
         addons = []
         if not os.path.exists(self.addons_dir):
             return addons
             
-        for name in os.listdir(self.addons_dir):
-            path = os.path.join(self.addons_dir, name)
-            if not os.path.isdir(path):
+        for root, dirs, files in os.walk(self.addons_dir):
+            # Calculate current depth relative to addons_dir
+            rel_path = os.path.relpath(root, self.addons_dir)
+            if rel_path == ".":
+                depth = 0
+            else:
+                depth = len(rel_path.replace('\\', '/').split('/'))
+                
+            if depth > 2:
+                # Do not recurse deeper than 2 levels
+                dirs.clear()
                 continue
                 
-            manifest_path = os.path.join(path, "blender_manifest.toml")
-            manifest = parse_manifest(manifest_path)
-            
-            if manifest:
-                addons.append({
-                    "folder_name": name,
-                    "path": path,
-                    "manifest_path": manifest_path,
-                    "id": manifest["id"],
-                    "version": manifest["version"],
-                    "name": manifest["name"]
-                })
+            if "blender_manifest.toml" in files:
+                manifest_path = os.path.join(root, "blender_manifest.toml")
+                manifest = parse_manifest(manifest_path)
+                
+                if manifest:
+                    # Get the top-level project folder name under addons_dir
+                    parts = rel_path.replace('\\', '/').split('/')
+                    project_name = parts[0] if parts and parts[0] != "." else os.path.basename(root)
+                    
+                    addons.append({
+                        "folder_name": os.path.basename(root),
+                        "project_name": project_name,
+                        "path": root,
+                        "manifest_path": manifest_path,
+                        "id": manifest["id"],
+                        "version": manifest["version"],
+                        "name": manifest["name"]
+                    })
+                    # Do not recurse inside the matching addon folder
+                    dirs.clear()
+                    
         return addons
 
     def pack_addon(self, addon, force=False):
