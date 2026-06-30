@@ -158,7 +158,8 @@ class AddonPackager:
         if not addon_id or not version:
             return False, f"Missing id ({addon_id}) or version ({version}) in manifest"
             
-        zip_filename = f"{addon_id}-{version}.zip"
+        # Standard Blender Extension naming format: add-on-{id}-v{version}.zip (with dashes)
+        zip_filename = f"add-on-{addon_id.replace('_', '-')}-v{version}.zip"
         target_zip_path = os.path.join(self.packages_dir, zip_filename)
         
         # Calculate source directory hash
@@ -177,7 +178,7 @@ class AddonPackager:
         try:
             os.makedirs(self.packages_dir, exist_ok=True)
             
-            # Pack files directly into root of ZIP (Standard Option 1 format)
+            # Pack files inside a subfolder matching the extension ID (Option 2 format)
             with zipfile.ZipFile(target_zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
                 for root, dirs, files in os.walk(source_path):
                     for file in files:
@@ -187,7 +188,9 @@ class AddonPackager:
                         if should_ignore(rel_path):
                             continue
                             
-                        zipf.write(full_path, rel_path)
+                        # All files must be rooted under the extension ID folder
+                        archive_name = os.path.join(addon_id, rel_path)
+                        zipf.write(full_path, archive_name)
                         
             # Update cache entry
             self.cache[addon_id] = {

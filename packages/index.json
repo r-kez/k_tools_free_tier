@@ -31,29 +31,9 @@
         "Modeling",
         "Object"
       ],
-      "archive_url": "./bool_tool-1.1.3.zip",
-      "archive_size": 56952,
-      "archive_hash": "sha256:13b406bb9b8daa15f2f65be142b00520fd841eaffdad20e8c985d77f5bcfc24b"
-    },
-    {
-      "schema_version": "1.0.0",
-      "id": "k_toolskanvas",
-      "name": "K-Tools: Kanvas",
-      "tagline": "This is another extension",
-      "version": "1.0.0",
-      "type": "add-on",
-      "maintainer": "Robert Kezives",
-      "license": [
-        "SPDX:GPL-3.0-or-later"
-      ],
-      "blender_version_min": "4.2.0",
-      "tags": [
-        "Animation",
-        "Sequencer"
-      ],
-      "archive_url": "./k_toolskanvas-1.0.0.zip",
-      "archive_size": 49799,
-      "archive_hash": "sha256:649d2d8cac24e87952f7fca08fafd8fc41240e2126d3e72322652b4c2e77b8fa"
+      "archive_url": "./add-on-bool-tool-v1.1.3.zip",
+      "archive_size": 57552,
+      "archive_hash": "sha256:014b6c19518350b7ad71d43f38b2029db4c46b4a8aa40d6070e64561b7c7f546"
     },
     {
       "schema_version": "1.0.0",
@@ -71,9 +51,9 @@
       "tags": [
         "Animation"
       ],
-      "archive_url": "./k_tools_animation_retimer-1.1.1.zip",
-      "archive_size": 16623,
-      "archive_hash": "sha256:25c8f342d71a0596ffcd3b53acfe61fd106d53be31bb35a7c49e5f5aa352e84a"
+      "archive_url": "./add-on-k-tools-animation-retimer-v1.1.1.zip",
+      "archive_size": 17351,
+      "archive_hash": "sha256:faafd3f5c031555c754dd59b0754d699a832a06eabb2f9446e7a7f3e45f4fb32"
     },
     {
       "schema_version": "1.0.0",
@@ -91,9 +71,9 @@
       "tags": [
         "3D View"
       ],
-      "archive_url": "./k_tools_calculate_volume-1.0.0.zip",
-      "archive_size": 24181,
-      "archive_hash": "sha256:c5a107f5c78af56e80d6e86c3d441f9ff683d91f9c3d5f19d477bc4c7f254aff"
+      "archive_url": "./add-on-k-tools-calculate-volume-v1.0.0.zip",
+      "archive_size": 24781,
+      "archive_hash": "sha256:d0a48f24d228803ee0b2611453019ee667a06b65ba1353f5aa3c45ccfbb71fc1"
     },
     {
       "schema_version": "1.0.0",
@@ -111,9 +91,9 @@
       "tags": [
         "3D View"
       ],
-      "archive_url": "./k_tools_collection_helper-1.0.0.zip",
-      "archive_size": 10193,
-      "archive_hash": "sha256:65749e03f784fba5b0376d9a576e4ff23774e664bbdb9eec3efd19ece557c587"
+      "archive_url": "./add-on-k-tools-collection-helper-v1.0.0.zip",
+      "archive_size": 10557,
+      "archive_hash": "sha256:ae0f15b4750ae3c3ebad19c0fb0a69321d558dcc3469cd3472308408ce104c5d"
     },
     {
       "schema_version": "1.0.0",
@@ -131,9 +111,9 @@
       "tags": [
         "3D View"
       ],
-      "archive_url": "./k_tools_color_by_collection-1.0.5.zip",
-      "archive_size": 4552,
-      "archive_hash": "sha256:51e641431ed8807a002e66810c8ba6935c26e314fc5924ef1281a19bc43659d2"
+      "archive_url": "./add-on-k-tools-color-by-collection-v1.0.5.zip",
+      "archive_size": 4944,
+      "archive_hash": "sha256:7330cf321cd3717330765b7506233be989292a1e90b3cd2aac3e256948169b10"
     },
     {
       "schema_version": "1.0.0",
@@ -151,9 +131,9 @@
       "tags": [
         "Material"
       ],
-      "archive_url": "./k_tools_easy_material_replacer-1.0.1.zip",
-      "archive_size": 26309,
-      "archive_hash": "sha256:da65a88e30365c70c23dce1b2445daeab8503c19344aab820a72ff41af8c4018"
+      "archive_url": "./add-on-k-tools-easy-material-replacer-v1.0.1.zip",
+      "archive_size": 27115,
+      "archive_hash": "sha256:370a847cc3cd3f87924e21f5ef0226ec5574766ddce226b9381dbdfc1e82e8b9"
     },
     {
       "schema_version": "1.0.0",
@@ -171,29 +151,9 @@
       "tags": [
         "3D View"
       ],
-      "archive_url": "./k_tools_isolate_assistant-1.0.0.zip",
-      "archive_size": 15873,
-      "archive_hash": "sha256:dbaa76029dbfe57af16e1ae3701bfdfbc7d1a404c4b934cfe002d6c9c46883ea"
-    },
-    {
-      "schema_version": "1.0.0",
-      "id": "k_tools_lock_viewport_to_object",
-      "name": "K-Tools: Lock Viewport to Object",
-      "tagline": "Makes the Viewport Camera automatically follow a desired object.",
-      "version": "1.0.0",
-      "type": "add-on",
-      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
-      "license": [
-        "SPDX:GPL-3.0-or-later"
-      ],
-      "blender_version_min": "4.2.0",
-      "website": "https://extensions.blender.org/author/1636/",
-      "tags": [
-        "3D View"
-      ],
-      "archive_url": "./k_tools_lock_viewport_to_object-1.0.0.zip",
-      "archive_size": 2739,
-      "archive_hash": "sha256:586b231e3439cb70e288c8b4de504c00b8304f358b55e21cd19e440dba5a79b6"
+      "archive_url": "./add-on-k-tools-isolate-assistant-v1.0.0.zip",
+      "archive_size": 16393,
+      "archive_hash": "sha256:f44c77cb1c6e238b2c079bfcc819be53f312bd2a98d860929db691ff6be7593f"
     },
     {
       "schema_version": "1.0.0",
@@ -211,9 +171,29 @@
       "tags": [
         "3D View"
       ],
-      "archive_url": "./k_tools_lock_view_to_object-1.0.0.zip",
-      "archive_size": 2889,
-      "archive_hash": "sha256:35930b6f648876f7299932aaa179799ce03eadb4363d9dfc1086cae28cad51b2"
+      "archive_url": "./add-on-k-tools-lock-view-to-object-v1.0.0.zip",
+      "archive_size": 3001,
+      "archive_hash": "sha256:26724e7fdb8394d1914992f78c91fe61417fcce0eb8264213966687b34f16339"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_lock_viewport_to_object",
+      "name": "K-Tools: Lock Viewport to Object",
+      "tagline": "Makes the Viewport Camera automatically follow a desired object.",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://extensions.blender.org/author/1636/",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./add-on-k-tools-lock-viewport-to-object-v1.0.0.zip",
+      "archive_size": 2867,
+      "archive_hash": "sha256:41b1b8e4c76958fed9455936f4e35aafa517eee096c727184be196cf61c5963d"
     },
     {
       "schema_version": "1.0.0",
@@ -231,9 +211,9 @@
       "tags": [
         "3D View"
       ],
-      "archive_url": "./k_tools_mode_highlight-1.1.6.zip",
-      "archive_size": 38875,
-      "archive_hash": "sha256:8396cfc95e9060881d1693dc163757855fcb3abd9064ea1622399c60e4262afd"
+      "archive_url": "./add-on-k-tools-mode-highlight-v1.1.6.zip",
+      "archive_size": 39519,
+      "archive_hash": "sha256:2c423fa0edf1f40c911fbc6a3f72447b26ca46dc1a18939eb972773151f8b284"
     },
     {
       "schema_version": "1.0.0",
@@ -254,9 +234,9 @@
       "tags": [
         "Render"
       ],
-      "archive_url": "./k_tools_render_preset_manager-1.3.0.zip",
-      "archive_size": 96109,
-      "archive_hash": "sha256:a496554b390accd59345a6a505dc1a11babb46e8ee91d872dbed17ede6378b5c"
+      "archive_url": "./add-on-k-tools-render-preset-manager-v1.3.0.zip",
+      "archive_size": 98149,
+      "archive_hash": "sha256:6743fc3c01af47edfd5bb868e2563e449e21372bbbecb455da586b6bd83a09af"
     },
     {
       "schema_version": "1.0.0",
@@ -274,9 +254,9 @@
       "tags": [
         "Render"
       ],
-      "archive_url": "./k_tools_render_queue-1.0.0.zip",
-      "archive_size": 25899,
-      "archive_hash": "sha256:2d2eba14df380f3fb9131e769bec824f0e07c832325a5ef520105b4c73d3dbae"
+      "archive_url": "./add-on-k-tools-render-queue-v1.0.0.zip",
+      "archive_size": 26613,
+      "archive_hash": "sha256:830ef6f4e1f8ef4c81dd08d61746b69aa338ec186546eac620c3c239eb1a209f"
     },
     {
       "schema_version": "1.0.0",
@@ -297,9 +277,9 @@
       "tags": [
         "Material"
       ],
-      "archive_url": "./k_tools_texture_map_loader-1.6.0.zip",
-      "archive_size": 49117613,
-      "archive_hash": "sha256:43e5bc0f9eb89b568e1552f2bed9bd0ace7e2ee3c08b823718d00073b39d8896"
+      "archive_url": "./add-on-k-tools-texture-map-loader-v1.6.0.zip",
+      "archive_size": 49119125,
+      "archive_hash": "sha256:b5ea0248beb30f36b6de35b6c5a4367e33791f4298bd44a97fddae5690cd7fba"
     },
     {
       "schema_version": "1.0.0",
@@ -317,9 +297,9 @@
       "tags": [
         "3D View"
       ],
-      "archive_url": "./k_tools_velocity_path-1.0.0.zip",
-      "archive_size": 19383,
-      "archive_hash": "sha256:7e8acc427e0c2622daa041655b0dd4ebd1cdc42821aa13e4c582559e4a5e24e6"
+      "archive_url": "./add-on-k-tools-velocity-path-v1.0.0.zip",
+      "archive_size": 19779,
+      "archive_hash": "sha256:a25a5fcad0bb5f9a71e1b95f68651ebec85215a8769c57f1a4e7bf052b97ae08"
     },
     {
       "schema_version": "1.0.0",
@@ -337,9 +317,9 @@
       "tags": [
         "3D View"
       ],
-      "archive_url": "./k_tools_view_sync-2.8.1.zip",
-      "archive_size": 67104,
-      "archive_hash": "sha256:906d74a58bb2012cd600434c8e1e75cacd223c95e5efa77ffb503ce76cae022b"
+      "archive_url": "./add-on-k-tools-view-sync-v2.8.1.zip",
+      "archive_size": 68256,
+      "archive_hash": "sha256:b60d7a162af51a9e32a8b67c5ac7a617c040c314e0b9e832cb0258d9423caa8c"
     },
     {
       "schema_version": "1.0.0",
@@ -358,9 +338,29 @@
         "3D View",
         "Render"
       ],
-      "archive_url": "./k_tools_visibility_check-2.5.3.zip",
-      "archive_size": 5402,
-      "archive_hash": "sha256:4bec60602cbec9b4c9896c75d7eb8ea534840703c3a1acf7a7e2e2fd244492f2"
+      "archive_url": "./add-on-k-tools-visibility-check-v2.5.3.zip",
+      "archive_size": 5702,
+      "archive_hash": "sha256:b316c1707d06b5bcb181a1cfe5d40263d06af09076db4d264ccea9500233fc56"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_toolskanvas",
+      "name": "K-Tools: Kanvas",
+      "tagline": "This is another extension",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "tags": [
+        "Animation",
+        "Sequencer"
+      ],
+      "archive_url": "./add-on-k-toolskanvas-v1.0.0.zip",
+      "archive_size": 50779,
+      "archive_hash": "sha256:c393a1de09c007702ec060eb49db3e49a89c80efc2da3f44fec6229488f8fd2b"
     },
     {
       "schema_version": "1.0.0",
@@ -378,9 +378,9 @@
         "Animation",
         "Sequencer"
       ],
-      "archive_url": "./volume_packing-1.1.0.zip",
-      "archive_size": 19384,
-      "archive_hash": "sha256:14071f70f4a4e06e491d8fe56cf51cbd0be081a9765422bc165fe9d7aae63536"
+      "archive_url": "./add-on-volume-packing-v1.1.0.zip",
+      "archive_size": 19804,
+      "archive_hash": "sha256:841e5638b88dc23b4c955192e17e9056c01535a63e3fb0c5894bafecbe317ad2"
     }
   ]
 }
