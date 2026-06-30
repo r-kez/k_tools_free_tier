@@ -1,0 +1,93 @@
+import os
+import json
+import shutil
+import sys
+
+DEFAULT_CONFIG = {
+    "blender_path": "blender",
+    "addons_dir": "./src",
+    "packages_dir": "./packages",
+    "generate_html": True,
+    "git": {
+        "auto_push": True,
+        "remote": "origin",
+        "branch": "main",
+        "commit_message": "Deploy: Update extensions repository"
+    }
+}
+
+class ConfigManager:
+    def __init__(self, root_dir=None):
+        if root_dir is None:
+            # Use directory of the entry-point script
+            self.root_dir = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+        else:
+            self.root_dir = os.path.abspath(root_dir)
+            
+        self.config_path = os.path.join(self.root_dir, "config.json")
+        self.config = DEFAULT_CONFIG.copy()
+        
+    def load(self):
+        """Loads config.json from disk, merging with defaults."""
+        if not os.path.exists(self.config_path):
+            self.save()
+            return self.config
+            
+        try:
+            with open(self.config_path, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+                # Merge loaded with defaults
+                for key, val in DEFAULT_CONFIG.items():
+                    if key in loaded:
+                        if isinstance(val, dict) and isinstance(loaded[key], dict):
+                            self.config[key] = {**val, **loaded[key]}
+                        else:
+                            self.config[key] = loaded[key]
+                    else:
+                        self.config[key] = val
+        except Exception as e:
+            print(f"Error loading configuration: {e}", file=sys.stderr)
+            
+        return self.config
+        
+    def save(self):
+        """Saves current configuration to disk."""
+        try:
+            with open(self.config_path, "w", encoding="utf-8") as f:
+                json.dump(self.config, f, indent=4)
+        except Exception as e:
+            print(f"Error saving configuration: {e}", file=sys.stderr)
+            
+    def get_absolute_path(self, path_str):
+        """Resolves path relative to the workspace root if it is relative."""
+        if os.path.isabs(path_str):
+            return path_str
+        return os.path.abspath(os.path.join(self.root_dir, path_str))
+        
+    def validate(self):
+        """Validates configuration paths and returns issues found."""
+        issues = []
+        
+        # Verify Blender executable (if not default 'blender' in PATH)
+        blender_path = self.config.get("blender_path", "blender")
+        if blender_path != "blender":
+            abs_blender = self.get_absolute_path(blender_path)
+            if not os.path.exists(abs_blender):
+                issues.append(f"Blender executable not found at: {abs_blender}")
+        else:
+            if not shutil.which("blender"):
+                issues.append("Blender executable 'blender' not found in system PATH. Please specify an absolute path in config.json.")
+                
+        # Verify directories
+        addons_dir = self.get_absolute_path(self.config.get("addons_dir", "./src"))
+        if not os.path.exists(addons_dir):
+            issues.append(f"Addons source directory does not exist: {addons_dir}")
+            
+        packages_dir = self.get_absolute_path(self.config.get("packages_dir", "./packages"))
+        if not os.path.exists(packages_dir):
+            try:
+                os.makedirs(packages_dir, exist_ok=True)
+            except Exception as e:
+                issues.append(f"Failed to create packages directory {packages_dir}: {e}")
+                
+        return issues

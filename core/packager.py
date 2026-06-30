@@ -1,0 +1,198 @@
+import os
+import re
+import zipfile
+import hashlib
+import json
+import sys
+
+IGNORE_PATTERNS = [
+    r'__pycache__',
+    r'\.pyc$',
+    r'\.pyo$',
+    r'\.git',
+    r'\.svn',
+    r'\.DS_Store',
+    r'\.bak$',
+    r'\.gitignore$',
+    r'\.gitattributes$',
+    r'\.idea',
+    r'\.vscode',
+]
+
+def should_ignore(path):
+    """Checks if a file or directory should be ignored during packaging."""
+    parts = path.replace('\\', '/').split('/')
+    for part in parts:
+        for pattern in IGNORE_PATTERNS:
+            if re.search(pattern, part):
+                return True
+    return False
+
+def parse_manifest(manifest_path):
+    """Parses manifest to extract id and version without external dependencies."""
+    if not os.path.exists(manifest_path):
+        return None
+        
+    content = ""
+    try:
+        with open(manifest_path, "r", encoding="utf-8") as f:
+            content = f.read()
+    except Exception as e:
+        print(f"Failed to read manifest {manifest_path}: {e}", file=sys.stderr)
+        return None
+        
+    id_match = re.search(r'^\s*id\s*=\s*["\']([^"\']+)["\']', content, re.MULTILINE)
+    version_match = re.search(r'^\s*version\s*=\s*["\']([^"\']+)["\']', content, re.MULTILINE)
+    name_match = re.search(r'^\s*name\s*=\s*["\']([^"\']+)["\']', content, re.MULTILINE)
+    
+    return {
+        "id": id_match.group(1) if id_match else None,
+        "version": version_match.group(1) if version_match else None,
+        "name": name_match.group(1) if name_match else None
+    }
+
+def calculate_folder_hash(folder_path):
+    """Calculates an MD5 hash of all non-ignored files in a folder to detect changes."""
+    hasher = hashlib.md5()
+    
+    for root, dirs, files in os.walk(folder_path):
+        # Sort to ensure consistent hashing
+        dirs.sort()
+        files.sort()
+        
+        for file in files:
+            full_path = os.path.join(root, file)
+            rel_path = os.path.relpath(full_path, folder_path)
+            
+            if should_ignore(rel_path):
+                continue
+                
+            # Hash path representation
+            hasher.update(rel_path.encode('utf-8'))
+            
+            # Hash file contents
+            try:
+                with open(full_path, 'rb') as f:
+                    while chunk := f.read(8192):
+                        hasher.update(chunk)
+            except IOError:
+                pass
+                
+    return hasher.hexdigest()
+
+class AddonPackager:
+    def __init__(self, config_manager):
+        self.config_manager = config_manager
+        self.config = config_manager.config
+        
+        self.addons_dir = config_manager.get_absolute_path(self.config["addons_dir"])
+        self.packages_dir = config_manager.get_absolute_path(self.config["packages_dir"])
+        self.cache_file = os.path.join(self.packages_dir, ".build_cache.json")
+        self.cache = self._load_cache()
+
+    def _load_cache(self):
+        if os.path.exists(self.cache_file):
+            try:
+                with open(self.cache_file, "r", encoding="utf-8") as f:
+                    return json.load(f)
+            except Exception:
+                pass
+        return {}
+
+    def _save_cache(self):
+        try:
+            os.makedirs(os.path.dirname(self.cache_file), exist_ok=True)
+            with open(self.cache_file, "w", encoding="utf-8") as f:
+                json.dump(self.cache, f, indent=4)
+        except Exception as e:
+            print(f"Failed to save build cache: {e}", file=sys.stderr)
+
+    def scan_addons(self):
+        """Scans the addons folder for subdirectories containing manifests."""
+        addons = []
+        if not os.path.exists(self.addons_dir):
+            return addons
+            
+        for name in os.listdir(self.addons_dir):
+            path = os.path.join(self.addons_dir, name)
+            if not os.path.isdir(path):
+                continue
+                
+            manifest_path = os.path.join(path, "blender_manifest.toml")
+            manifest = parse_manifest(manifest_path)
+            
+            if manifest:
+                addons.append({
+                    "folder_name": name,
+                    "path": path,
+                    "manifest_path": manifest_path,
+                    "id": manifest["id"],
+                    "version": manifest["version"],
+                    "name": manifest["name"]
+                })
+        return addons
+
+    def pack_addon(self, addon, force=False):
+        """Packs a single addon into a ZIP archive if it has changed."""
+        addon_id = addon["id"]
+        version = addon["version"]
+        source_path = addon["path"]
+        
+        if not addon_id or not version:
+            return False, f"Missing id ({addon_id}) or version ({version}) in manifest"
+            
+        zip_filename = f"{addon_id}-{version}.zip"
+        target_zip_path = os.path.join(self.packages_dir, zip_filename)
+        
+        # Calculate source directory hash
+        current_hash = calculate_folder_hash(source_path)
+        
+        # Check if rebuild is necessary
+        zip_exists = os.path.exists(target_zip_path)
+        cached_hash = self.cache.get(addon_id, {}).get("hash")
+        cached_version = self.cache.get(addon_id, {}).get("version")
+        
+        if not force and zip_exists and cached_hash == current_hash and cached_version == version:
+            return False, "Already up to date (cached)"
+            
+        print(f"Packaging {addon['name']} ({addon_id}) version {version}...")
+        
+        try:
+            os.makedirs(self.packages_dir, exist_ok=True)
+            
+            # Pack files directly into root of ZIP (Standard Option 1 format)
+            with zipfile.ZipFile(target_zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+                for root, dirs, files in os.walk(source_path):
+                    for file in files:
+                        full_path = os.path.join(root, file)
+                        rel_path = os.path.relpath(full_path, source_path)
+                        
+                        if should_ignore(rel_path):
+                            continue
+                            
+                        zipf.write(full_path, rel_path)
+                        
+            # Update cache entry
+            self.cache[addon_id] = {
+                "hash": current_hash,
+                "version": version,
+                "zip_path": os.path.relpath(target_zip_path, self.packages_dir)
+            }
+            self._save_cache()
+            
+            return True, f"Successfully built {zip_filename}"
+            
+        except Exception as e:
+            return False, f"Failed to build package: {e}"
+            
+    def pack_all(self, force=False):
+        """Packs all discovered addons."""
+        addons = self.scan_addons()
+        if not addons:
+            return {}
+            
+        results = {}
+        for addon in addons:
+            built, message = self.pack_addon(addon, force=force)
+            results[addon["id"]] = {"built": built, "message": message, "addon": addon}
+        return results

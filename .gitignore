@@ -1,0 +1,11 @@
+# Blender Extensions Deployer ignores
+.build_cache.json
+__pycache__/
+*.pyc
+*.pyo
+.idea/
+.vscode/
+*.bak
+# Feel free to un-ignore config.json if you want to track it, 
+# but be careful of sharing absolute system paths.
+config.json
