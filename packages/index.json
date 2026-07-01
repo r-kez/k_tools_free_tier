@@ -332,7 +332,7 @@
     {
       "schema_version": "1.0.0",
       "id": "k_tools_volume_packing",
-      "name": "Volume Packing",
+      "name": "K-Tools: Volume Packing",
       "tagline": "This is another extension",
       "version": "1.1.0",
       "type": "add-on",
@@ -346,8 +346,8 @@
         "Sequencer"
       ],
       "archive_url": "./k_tools_volume_packing/add-on-k-tools-volume-packing-v1.1.0.zip",
-      "archive_size": 20034,
-      "archive_hash": "sha256:92d8750c195cffa558028f4671ebb3234b87bd160d5a8a7d04a7a32a74362cfa"
+      "archive_size": 20040,
+      "archive_hash": "sha256:a4eaee01a080971263de2700467dfd11bc05847d4c5af23ac88e82f5779e0b16"
     }
   ]
 }

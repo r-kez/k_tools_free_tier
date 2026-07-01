@@ -31,7 +31,7 @@
       background-color: var(--color-bg);
       color: var(--color-text-secondary);
       font-family: var(--font-sans);
-      padding: 6rem 2rem;
+      padding: 8rem 2rem 4rem 2rem;
       min-height: 100vh;
       line-height: 1.5;
       display: flex;
@@ -46,6 +46,70 @@
       display: flex;
       flex-direction: column;
       gap: 3rem;
+    }
+
+    /* Header Navigation */
+    .main-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(9, 9, 11, 0.7);
+      backdrop-filter: blur(20px) saturate(180%) brightness(120%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(120%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      height: 32px;
+      width: auto;
+      text-decoration: none;
+      transition: filter 0.3s ease;
+    }
+
+    .nav-logo:hover {
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+    }
+
+    .logo-svg {
+      height: 32px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: #a1a1aa;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ffffff;
     }
 
     /* Header */
@@ -169,6 +233,40 @@
       color: white;
     }
 
+    /* Tag Filters */
+    .filter-container {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      width: 100%;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--color-border);
+      color: var(--color-text-secondary);
+      padding: 0.5rem 1.25rem;
+      border-radius: 9999px;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--color-border-hover);
+      color: var(--color-text-primary);
+    }
+
+    .filter-btn.active {
+      background-color: white;
+      border-color: white;
+      color: #09090b;
+    }
+
     /* Selective Focus Grid */
     .extensions-grid {
       display: grid;
@@ -194,14 +292,20 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 1.5rem;
-      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, transform 0.3s ease;
       backdrop-filter: blur(12px);
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .extension-card:hover {
       border-color: var(--color-border-hover);
       transform: translateY(-4px);
       background: rgba(255, 255, 255, 0.015);
+    }
+
+    .extension-card.hidden {
+      display: none !important;
     }
 
     .card-header {
@@ -357,7 +461,23 @@
   </style>
 </head>
 <body>
+  <nav class="main-nav">
+    <div class="nav-container">
+      <a href="https://gyeol.studio/" class="nav-logo">
+        <svg viewBox="0 0 2048 2048" class="logo-svg" xmlns="http://www.w3.org/2000/svg" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;height:32px;width:auto;"><g transform="matrix(1,0,0,1,-9468.395026,-6826.158855)"><g id="gyeol-logo" transform="matrix(1,0,0,1,9468.395026,6826.158855)"><rect x="0" y="0" width="2048" height="2048" style="fill:none;"/><clipPath id="_clip1"><rect x="0" y="0" width="2048" height="2048"/></clipPath><g clip-path="url(#_clip1)"><g transform="matrix(1.670908,0,0,1.670908,-418.242519,-687.00969)"><g transform="matrix(1.278467,0,0,1.278467,-139.979456,-379.401783)"><g transform="matrix(0.677329,0,0,0.677329,-6969.370756,-220.260626)"><g transform="matrix(0.127973,0,0,0.127973,10541.915341,1741.215861)"><g transform="matrix(1333,0,0,1333,12666.476428,961.883183)"></g><text x="6903.204px" y="961.883px" style="font-family:'PyeojinGothic-Light', 'Pyeojin Gothic';font-weight:300;font-size:1333px;fill:rgb(244,244,244);">G<tspan x="8241.671px 9457.123px 10602.93px 11960.273px " y="961.883px 961.883px 961.883px 961.883px ">YEOL</tspan></text></g></g><g transform="matrix(0.677329,0,0,0.677329,-7264.262015,-28.386183)"><g transform="matrix(0.127973,0,0,0.127973,10978.288802,1741.215861)"><g transform="matrix(1333,0,0,1333,12473.295568,961.883183)"></g><text x="7096.385px" y="961.883px" style="font-family:'PyeojinGothic-Light', 'Pyeojin Gothic';font-weight:300;font-size:1333px;fill:rgb(244,244,244);">S<tspan x="8022.455px 8952.431px 10028.204px 11068.829px 11515.853px " y="961.883px 961.883px 961.883px 961.883px 961.883px ">TUDIO</tspan></text></g></g><g transform="matrix(1,0,0,1,-7068.204541,-2732.543517)"><circle cx="8088" cy="3830" r="10" style="fill:rgb(235,47,49);"/></g></g><g transform="matrix(53.651144,0,0,53.651144,-158129.93532,-42519.150542)"><path d="M2960.75,811.697L2959.424,811.697L2959.424,806.374L2960.75,806.374L2960.75,811.697ZM2957.385,806.818C2957.385,807.722 2957.199,808.514 2956.827,809.193C2956.455,809.873 2955.906,810.442 2955.179,810.9C2954.453,811.357 2953.556,811.707 2952.488,811.948L2952.039,810.879C2952.919,810.692 2953.651,810.435 2954.235,810.108C2954.82,809.781 2955.251,809.398 2955.53,808.96C2955.808,808.522 2955.947,807.508 2955.947,807.508L2955.947,806.818L2957.385,806.818ZM2956.514,807.858L2952.629,807.858L2952.629,806.818L2956.514,806.818L2956.514,807.858ZM2959.611,808.77L2956.982,808.77L2956.982,807.765L2959.611,807.765L2959.611,808.77ZM2959.558,810.803L2956.906,810.803L2956.906,809.804L2959.558,809.804L2959.558,810.803ZM2960.75,814.917L2955.118,814.917L2955.118,816.354L2953.803,816.354L2953.803,813.929L2959.43,813.929L2959.43,813.158L2953.786,813.158L2953.786,812.124L2960.75,812.124L2960.75,814.917ZM2961.013,816.821L2953.803,816.821L2953.803,815.781L2961.013,815.781L2961.013,816.821Z" style="fill:rgb(245,245,245);fill-rule:nonzero;"/></g></g></g></g></g></svg>
+      </a>
+      <div class="nav-links">
+        <a href="https://gyeol.studio/" class="nav-link">Home</a>
+        <a href="https://gyeol.studio/work" class="nav-link">Work</a>
+        <a href="https://r-kez.github.io/k_tools_free_tier/" class="nav-link active">K-Tools</a>
+        <a href="https://gyeol.studio/about" class="nav-link">About</a>
+        <a href="https://gyeol.studio/contact" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
   <div class="container">
+
     <header>
       <span class="subtitle">Extensions Repository</span>
       <h1>K-Tools Free Extensions</h1>
@@ -376,9 +496,18 @@
       </div>
     </header>
 
+    <div class="filter-container">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="3d view">3D View</button>
+      <button class="filter-btn" data-filter="animation">Animation</button>
+      <button class="filter-btn" data-filter="material">Material</button>
+      <button class="filter-btn" data-filter="render">Render</button>
+      <button class="filter-btn" data-filter="sequencer">Sequencer</button>
+    </div>
+
     <main class="extensions-grid">
       
-      <div class="extension-card">
+      <div class="extension-card" data-tags="animation">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">Animation</span>
@@ -409,7 +538,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="3d view">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">3D View</span>
@@ -440,7 +569,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="3d view">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">3D View</span>
@@ -471,7 +600,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="3d view">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">3D View</span>
@@ -502,7 +631,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="material">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">Material</span>
@@ -533,7 +662,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="3d view">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">3D View</span>
@@ -564,7 +693,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="animation,sequencer">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">Animation</span><span class="tag">Sequencer</span>
@@ -595,7 +724,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="3d view">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">3D View</span>
@@ -626,7 +755,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="3d view">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">3D View</span>
@@ -657,7 +786,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="3d view">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">3D View</span>
@@ -688,7 +817,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="render">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">Render</span>
@@ -719,7 +848,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="render">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">Render</span>
@@ -750,7 +879,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="material">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">Material</span>
@@ -781,7 +910,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="3d view">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">3D View</span>
@@ -812,7 +941,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="3d view">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">3D View</span>
@@ -843,7 +972,7 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="3d view,render">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">3D View</span><span class="tag">Render</span>
@@ -874,12 +1003,12 @@
         </div>
       </div>
 
-      <div class="extension-card">
+      <div class="extension-card" data-tags="animation,sequencer">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">Animation</span><span class="tag">Sequencer</span>
           </div>
-          <h3 class="card-title">Volume Packing</h3>
+          <h3 class="card-title">K-Tools: Volume Packing</h3>
           <div class="card-version">v1.1.0 &bull; 19.6 KB</div>
         </div>
         <p class="card-description">This is another extension</p>
@@ -928,6 +1057,39 @@
         copyBtn.classList.remove("copied");
       }, 2000);
     }
+
+    // Filter Logic
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".extension-card");
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        // Remove active class from all buttons
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filterValue = btn.getAttribute("data-filter");
+
+        cards.forEach(card => {
+          const cardTags = card.getAttribute("data-tags").split(",");
+          if (filterValue === "all" || cardTags.includes(filterValue)) {
+            card.classList.remove("hidden");
+            // Smooth fade-in
+            setTimeout(() => {
+              card.style.opacity = "1";
+              card.style.transform = "translateY(0)";
+            }, 10);
+          } else {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(10px)";
+            // Hide display after transition completes
+            setTimeout(() => {
+              card.classList.add("hidden");
+            }, 300);
+          }
+        });
+      });
+    });
   </script>
 </body>
 </html>
