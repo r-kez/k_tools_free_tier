@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-Tools Extensions Repository</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #09090b;
+      --color-card-bg: rgba(24, 24, 27, 0.4);
+      --color-border: rgba(63, 63, 70, 0.4);
+      --color-border-hover: rgba(161, 161, 170, 0.6);
+      --color-text-primary: #ffffff;
+      --color-text-secondary: #a1a1aa;
+      --color-text-tertiary: #71717a;
+      --font-sans: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text-secondary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      overflow-x: hidden;
+    }
+
+    /* Glow Background decoration */
+    .glow-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 650px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      text-align: center;
+      z-index: 1;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .subtitle {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-text-tertiary);
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-weight: 200;
+      color: var(--color-text-primary);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    p.description {
+      font-size: 1.05rem;
+      font-weight: 300;
+      max-width: 500px;
+      line-height: 1.6;
+      color: var(--color-text-secondary);
+    }
+
+    /* Clipboard component */
+    .repo-installer {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      width: 100%;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.4s ease;
+    }
+
+    .repo-installer:hover {
+      border-color: var(--color-border-hover);
+    }
+
+    .repo-installer-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .repo-input-wrapper {
+      display: flex;
+      background: rgba(9, 9, 11, 0.8);
+      border: 1px solid var(--color-border);
+      border-radius: 9999px;
+      overflow: hidden;
+      align-items: center;
+      padding: 0.25rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .repo-input-wrapper:focus-within {
+      border-color: var(--color-text-secondary);
+    }
+
+    .repo-input-wrapper input {
+      background: transparent;
+      border: none;
+      color: var(--color-text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.825rem;
+      padding: 0.75rem 1.25rem;
+      flex-grow: 1;
+      outline: none;
+      width: 100%;
+    }
+
+    .copy-btn {
+      background: white;
+      border: none;
+      color: #09090b;
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .copy-btn:hover {
+      background: var(--color-text-secondary);
+      transform: scale(1.02);
+    }
+
+    .copy-btn.copied {
+      background: #22c55e;
+      color: white;
+    }
+
+    /* Actions Grid */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    @media (min-width: 480px) {
+      .actions {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      padding: 1.25rem 2.5rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-weight: 600;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn svg {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-primary {
+      background-color: white;
+      color: #09090b;
+      border: 1px solid white;
+    }
+
+    .btn-primary:hover {
+      background-color: #09090b;
+      color: white;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+      transform: scale(1.03);
+    }
+
+    .btn-primary:hover svg {
+      transform: translateX(4px);
+    }
+
+    .btn-ghost {
+      background-color: rgba(255, 255, 255, 0.03);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-ghost:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: scale(1.03);
+    }
+
+    .btn-ghost:hover svg {
+      transform: translateX(4px);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 2rem;
+      font-size: 0.75rem;
+      color: var(--color-text-tertiary);
+    }
+
+    footer a {
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <div class="container">
+    <header>
+      <span class="subtitle">Blender Extension Repository</span>
+      <h1>K-Tools Free</h1>
+    </header>
+    
+    <p class="description">
+      A collection of high-quality Blender extensions, designed to optimize your workflows and accelerate prototyping.
+    </p>
+
+    <div class="repo-installer">
+      <span class="repo-installer-title">Blender Repository URL</span>
+      <div class="repo-input-wrapper">
+        <input type="text" id="repoUrl" value="" readonly>
+        <button class="copy-btn" onclick="copyRepoUrl()">Copy</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="./packages/" class="btn btn-primary">
+        Browse Extensions
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+      <a href="https://gyeol.studio/" target="_blank" class="btn btn-ghost">
+        Gyeol Studio
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+
+    <footer>
+      <span>&copy; <span id="year"></span> Robert Kezives &bull; <a href="https://github.com/r-kez/k_tools_free_tier" target="_blank">View GitHub Repo</a></span>
+    </footer>
+  </div>
+
+  <script>
+    // Dynamically set active repository URL
+    const repoUrl = window.location.origin + window.location.pathname.replace(/\/$/, '') + '/packages/index.json';
+    document.getElementById("repoUrl").value = repoUrl;
+    
+    // Set current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function copyRepoUrl() {
+      const copyText = document.getElementById("repoUrl");
+      copyText.select();
+      copyText.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(copyText.value);
+      
+      const copyBtn = document.querySelector(".copy-btn");
+      copyBtn.innerText = "Copied!";
+      copyBtn.classList.add("copied");
+      
+      setTimeout(() => {
+        copyBtn.innerText = "Copy";
+        copyBtn.classList.remove("copied");
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
