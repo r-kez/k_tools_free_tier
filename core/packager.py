@@ -29,7 +29,7 @@ def should_ignore(path):
     return False
 
 def parse_manifest(manifest_path):
-    """Parses manifest to extract id and version without external dependencies."""
+    """Parses manifest to extract id, version, name, and maintainer without external dependencies."""
     if not os.path.exists(manifest_path):
         return None
         
@@ -44,11 +44,13 @@ def parse_manifest(manifest_path):
     id_match = re.search(r'^\s*id\s*=\s*["\']([^"\']+)["\']', content, re.MULTILINE)
     version_match = re.search(r'^\s*version\s*=\s*["\']([^"\']+)["\']', content, re.MULTILINE)
     name_match = re.search(r'^\s*name\s*=\s*["\']([^"\']+)["\']', content, re.MULTILINE)
+    maintainer_match = re.search(r'^\s*maintainer\s*=\s*["\']([^"\']+)["\']', content, re.MULTILINE)
     
     return {
         "id": id_match.group(1) if id_match else None,
         "version": version_match.group(1) if version_match else None,
-        "name": name_match.group(1) if name_match else None
+        "name": name_match.group(1) if name_match else None,
+        "maintainer": maintainer_match.group(1) if maintainer_match else None
     }
 
 def calculate_folder_hash(folder_path):
@@ -131,6 +133,18 @@ class AddonPackager:
                 manifest = parse_manifest(manifest_path)
                 
                 if manifest:
+                    ext_id = manifest.get("id") or ""
+                    ext_name = manifest.get("name") or ""
+                    maintainer = manifest.get("maintainer") or ""
+                    
+                    # 1. Skip if "example" is in id, name, or folder path
+                    if "example" in ext_id.lower() or "example" in ext_name.lower() or "example" in root.lower():
+                        continue
+                        
+                    # 2. Skip if maintainer does not contain "Robert Kezives"
+                    if "robert kezives" not in maintainer.lower():
+                        continue
+                        
                     # Get the top-level project folder name under addons_dir
                     parts = rel_path.replace('\\', '/').split('/')
                     project_name = parts[0] if parts and parts[0] != "." else os.path.basename(root)
@@ -140,9 +154,9 @@ class AddonPackager:
                         "project_name": project_name,
                         "path": root,
                         "manifest_path": manifest_path,
-                        "id": manifest["id"],
+                        "id": ext_id,
                         "version": manifest["version"],
-                        "name": manifest["name"]
+                        "name": ext_name
                     })
                     # Do not recurse inside the matching addon folder
                     dirs.clear()
