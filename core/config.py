@@ -36,13 +36,12 @@ class ConfigManager:
         try:
             with open(self.config_path, "r", encoding="utf-8") as f:
                 loaded = json.load(f)
-                # Merge loaded with defaults
-                for key, val in DEFAULT_CONFIG.items():
-                    if key in loaded:
-                        if isinstance(val, dict) and isinstance(loaded[key], dict):
-                            self.config[key] = {**val, **loaded[key]}
-                        else:
-                            self.config[key] = loaded[key]
+                # Initialize self.config with a copy of defaults
+                self.config = DEFAULT_CONFIG.copy()
+                # Merge all loaded keys
+                for key, val in loaded.items():
+                    if key in self.config and isinstance(self.config[key], dict) and isinstance(val, dict):
+                        self.config[key] = {**self.config[key], **val}
                     else:
                         self.config[key] = val
         except Exception as e:

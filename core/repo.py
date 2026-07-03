@@ -1,5 +1,6 @@
 import subprocess
 import os
+import re
 import sys
 import json
 import datetime
@@ -18,10 +19,32 @@ class RepositoryGenerator:
         cards_html = []
         all_tags = set()
         
+        # Group by ID and sort versions using semantic sorting
+        grouped_addons = {}
         for item in data.get("data", []):
+            ext_id = item.get("id", "")
+            if not ext_id:
+                continue
+            if ext_id not in grouped_addons:
+                grouped_addons[ext_id] = []
+            grouped_addons[ext_id].append(item)
+            
             for t in item.get("tags", []):
                 all_tags.add(t)
                 
+        def version_key(x):
+            v_str = x.get("version", "0.0.0")
+            parts = []
+            for part in re.split(r'[^0-9]+', v_str):
+                if part.isdigit():
+                    parts.append(int(part))
+            while len(parts) < 4:
+                parts.append(0)
+            return parts
+
+        for ext_id in grouped_addons:
+            grouped_addons[ext_id].sort(key=version_key, reverse=True)
+            
         sorted_tags = sorted(list(all_tags))
         
         # Build filter buttons
@@ -30,16 +53,24 @@ class RepositoryGenerator:
             filter_buttons.append(f'<button class="filter-btn" data-filter="{tag.lower()}">{tag}</button>')
         filter_html = "\n      ".join(filter_buttons)
 
-        for item in data.get("data", []):
-            ext_id = item.get("id", "")
-            ext_name = item.get("name", "")
-            version = item.get("version", "")
-            tagline = item.get("tagline", "")
-            tags = item.get("tags", [])
-            blender_min = item.get("blender_version_min", "4.2.0")
-            website = item.get("website", "#")
-            archive_url = item.get("archive_url", "")
-            size_bytes = item.get("archive_size", 0)
+        # Sort grouped keys by the name of the latest version
+        sorted_ext_ids = sorted(
+            grouped_addons.keys(),
+            key=lambda eid: grouped_addons[eid][0].get("name", "").lower()
+        )
+
+        for ext_id in sorted_ext_ids:
+            versions = grouped_addons[ext_id]
+            latest_item = versions[0]
+            
+            ext_name = latest_item.get("name", "")
+            version = latest_item.get("version", "")
+            tagline = latest_item.get("tagline", "")
+            tags = latest_item.get("tags", [])
+            blender_min = latest_item.get("blender_version_min", "4.2.0")
+            website = latest_item.get("website", "#")
+            archive_url = latest_item.get("archive_url", "")
+            size_bytes = latest_item.get("archive_size", 0)
             
             # Format size
             if size_bytes >= 1024 * 1024:
@@ -55,6 +86,79 @@ class RepositoryGenerator:
             # Form query param link for Blender 4.2+ standard downloading
             download_url = f"{archive_url}?repository=.%2Findex.json&blender_version_min={blender_min}"
             
+            # Create version dropdown HTML if there are multiple versions
+            version_select_html = ""
+            if len(versions) > 1:
+                options = []
+                for v_item in versions:
+                    v_num = v_item.get("version", "")
+                    v_size = v_item.get("archive_size", 0)
+                    if v_size >= 1024 * 1024:
+                        v_size_str = f"{v_size / (1024 * 1024):.1f} MB"
+                    else:
+                        v_size_str = f"{v_size / 1024:.1f} KB"
+                    v_compat = v_item.get("blender_version_min", "4.2.0")
+                    v_url = v_item.get("archive_url", "")
+                    is_latest = " (latest)" if v_item == latest_item else ""
+                    v_dl_url = f"{v_url}?repository=.%2Findex.json&blender_version_min={v_compat}"
+                    options.append(f'<option value="{v_dl_url}" data-size="{v_size_str}" data-compat="{v_compat}" data-version="{v_num}">{v_num}{is_latest}</option>')
+                version_select_html = f'<select class="version-select" onchange="changeVersion(this)">{"".join(options)}</select>'
+            
+            # Create alternative links HTML
+            alt_links = self.config.get("alternative_links", {}).get(ext_id, {})
+            alt_actions_html = []
+            for name, url in alt_links.items():
+                name_lower = name.lower()
+                if "gumroad" in name_lower:
+                    icon_svg = """<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-gumroad"><circle cx="12" cy="12" r="10"></circle><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>"""
+                    title_attr = "Buy on Gumroad"
+                elif "github" in name_lower:
+                    icon_svg = """<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>"""
+                    title_attr = "View on GitHub"
+                elif "extensions" in name_lower or "blender" in name_lower:
+                    icon_svg = """<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-blender"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>"""
+                    title_attr = "Blender Extensions"
+                else:
+                    icon_svg = """<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>"""
+                    title_attr = name
+                    
+                alt_actions_html.append(f"""
+            <a href="{url}" target="_blank" class="btn-website" title="{title_attr}">
+              {icon_svg}
+            </a>""")
+            alt_actions_str = "\n".join(alt_actions_html)
+            
+            # Generate website link button if it's not already in the alternative links
+            website_button_html = ""
+            if website and website != "#":
+                is_duplicate = False
+                def norm(u):
+                    u = u.lower().replace("http://", "").replace("https://", "").replace("www.", "").strip("/")
+                    if "/tree/" in u:
+                        u = u.split("/tree/")[0]
+                    return u
+                for alt_url in alt_links.values():
+                    if norm(website) == norm(alt_url):
+                        is_duplicate = True
+                        break
+                if not is_duplicate:
+                    website_button_html = f"""
+            <a href="{website}" target="_blank" class="btn-website" title="Visit Website">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>"""
+            
+            card_links_html = ""
+            if website_button_html or alt_actions_str:
+                card_links_html = f"""
+        <div class="card-links">
+          {website_button_html}
+          {alt_actions_str}
+        </div>"""
+            
             card = f"""
       <div class="extension-card" data-tags="{data_tags_str}">
         <div class="card-header">
@@ -62,19 +166,16 @@ class RepositoryGenerator:
             {tags_html}
           </div>
           <h3 class="card-title">{ext_name}</h3>
-          <div class="card-version">v{version} &bull; {size_str}</div>
+          <div class="card-version-wrapper">
+            <div class="card-version">v{version} &bull; {size_str}</div>
+            {version_select_html}
+          </div>
         </div>
         <p class="card-description">{tagline}</p>
+        {card_links_html}
         <div class="card-meta">
           <div class="compatibility">Blender <strong>{blender_min}+</strong></div>
           <div class="card-actions">
-            <a href="{website}" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
             <a href="{download_url}" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -154,6 +255,16 @@ class RepositoryGenerator:
       -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(120%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       transition: all 0.3s ease;
+    }}
+
+    .indicator-line-h {{
+      height: 1px;
+      background: linear-gradient(to right, transparent, #3b82f6, transparent);
+      filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5));
+      width: 100%;
+      position: absolute;
+      bottom: 0;
+      left: 0;
     }}
 
     .nav-container {{
@@ -393,9 +504,10 @@ class RepositoryGenerator:
     }}
 
     .extension-card:hover {{
-      border-color: var(--color-border-hover);
+      border-color: rgba(59, 130, 246, 0.4);
       transform: translateY(-4px);
-      background: rgba(255, 255, 255, 0.015);
+      background: rgba(255, 255, 255, 0.02);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.08), 0 0 15px rgba(59, 130, 246, 0.05);
     }}
 
     .extension-card.hidden {{
@@ -433,10 +545,41 @@ class RepositoryGenerator:
       letter-spacing: -0.01em;
     }}
 
+    .card-version-wrapper {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.25rem;
+    }}
+
     .card-version {{
       font-family: var(--font-mono);
       font-size: 0.725rem;
       color: var(--color-text-tertiary);
+    }}
+
+    .version-select {{
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--color-text-secondary);
+      border-radius: 6px;
+      padding: 0.25rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.725rem;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }}
+
+    .version-select:hover {{
+      border-color: var(--color-border-hover);
+      color: var(--color-text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }}
+
+    .version-select option {{
+      background: #18181b;
+      color: var(--color-text-secondary);
     }}
 
     .card-description {{
@@ -449,6 +592,15 @@ class RepositoryGenerator:
       -webkit-box-orient: vertical;
       overflow: hidden;
       line-height: 1.6;
+    }}
+
+    .card-links {{
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: -0.5rem;
+      margin-bottom: 0.25rem;
     }}
 
     .card-meta {{
@@ -568,6 +720,8 @@ class RepositoryGenerator:
         <a href="https://gyeol.studio/contact" class="nav-link">Contact</a>
       </div>
     </div>
+    <!-- Technical Indicator Line -->
+    <div class="indicator-line-h"></div>
   </nav>
 
   <div class="container">
@@ -605,6 +759,21 @@ class RepositoryGenerator:
   </div>
 
   <script>
+    function changeVersion(selectElement) {{
+      const card = selectElement.closest(".extension-card");
+      const option = selectElement.options[selectElement.selectedIndex];
+      const version = option.getAttribute("data-version");
+      const size = option.getAttribute("data-size");
+      const compat = option.getAttribute("data-compat");
+      const url = option.value;
+      
+      card.querySelector(".card-version").innerHTML = `v${{version}} &bull; ${{size}}`;
+      card.querySelector(".compatibility strong").textContent = `${{compat}}+`;
+      
+      const downloadBtn = card.querySelector(".btn-download");
+      downloadBtn.href = url;
+    }}
+
     function copyRepoUrl() {{
       const copyText = document.getElementById("repoUrl");
       copyText.select();
@@ -634,23 +803,29 @@ class RepositoryGenerator:
         const filterValue = btn.getAttribute("data-filter");
 
         cards.forEach(card => {{
-          const cardTags = card.getAttribute("data-tags").split(",");
-          if (filterValue === "all" || cardTags.includes(filterValue)) {{
-            card.classList.remove("hidden");
-            // Smooth fade-in
-            setTimeout(() => {{
-              card.style.opacity = "1";
-              card.style.transform = "translateY(0)";
-            }}, 10);
-          }} else {{
-            card.style.opacity = "0";
-            card.style.transform = "translateY(10px)";
-            // Hide display after transition completes
-            setTimeout(() => {{
-              card.classList.add("hidden");
-            }}, 300);
-          }}
+          card.style.opacity = "0";
+          card.style.transform = "scale(0.95) translateY(10px)";
         }});
+
+        setTimeout(() => {{
+          cards.forEach(card => {{
+            const cardTags = card.getAttribute("data-tags").split(",");
+            if (filterValue === "all" || cardTags.includes(filterValue)) {{
+              card.classList.remove("hidden");
+            }} else {{
+              card.classList.add("hidden");
+            }}
+          }});
+
+          setTimeout(() => {{
+            cards.forEach(card => {{
+              if (!card.classList.contains("hidden")) {{
+                card.style.opacity = "1";
+                card.style.transform = "scale(1) translateY(0)";
+              }}
+            }});
+          }}, 30);
+        }}, 250);
       }});
     }});
   </script>

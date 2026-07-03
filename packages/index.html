@@ -63,6 +63,16 @@
       transition: all 0.3s ease;
     }
 
+    .indicator-line-h {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #3b82f6, transparent);
+      filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5));
+      width: 100%;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+
     .nav-container {
       max-width: 1200px;
       margin: 0 auto;
@@ -300,9 +310,10 @@
     }
 
     .extension-card:hover {
-      border-color: var(--color-border-hover);
+      border-color: rgba(59, 130, 246, 0.4);
       transform: translateY(-4px);
-      background: rgba(255, 255, 255, 0.015);
+      background: rgba(255, 255, 255, 0.02);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.08), 0 0 15px rgba(59, 130, 246, 0.05);
     }
 
     .extension-card.hidden {
@@ -340,10 +351,41 @@
       letter-spacing: -0.01em;
     }
 
+    .card-version-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.25rem;
+    }
+
     .card-version {
       font-family: var(--font-mono);
       font-size: 0.725rem;
       color: var(--color-text-tertiary);
+    }
+
+    .version-select {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--color-text-secondary);
+      border-radius: 6px;
+      padding: 0.25rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.725rem;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .version-select:hover {
+      border-color: var(--color-border-hover);
+      color: var(--color-text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .version-select option {
+      background: #18181b;
+      color: var(--color-text-secondary);
     }
 
     .card-description {
@@ -356,6 +398,15 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
       line-height: 1.6;
+    }
+
+    .card-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: -0.5rem;
+      margin-bottom: 0.25rem;
     }
 
     .card-meta {
@@ -475,6 +526,8 @@
         <a href="https://gyeol.studio/contact" class="nav-link">Contact</a>
       </div>
     </div>
+    <!-- Technical Indicator Line -->
+    <div class="indicator-line-h"></div>
   </nav>
 
   <div class="container">
@@ -509,57 +562,30 @@
 
     <main class="extensions-grid">
       
-      <div class="extension-card" data-tags="animation">
+      <div class="extension-card" data-tags="material">
         <div class="card-header">
           <div class="card-tags">
-            <span class="tag">Animation</span>
+            <span class="tag">Material</span>
           </div>
-          <h3 class="card-title">Animation Retimer</h3>
-          <div class="card-version">v1.0.5 &bull; 16.5 KB</div>
+          <h3 class="card-title">K-Tools Easy Material Replacer</h3>
+          <div class="card-version-wrapper">
+            <div class="card-version">v1.0.1 &bull; 26.5 KB</div>
+            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_easy_material_replacer/add-on-k-tools-easy-material-replacer-v1.0.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="26.5 KB" data-compat="4.2.0" data-version="1.0.1">1.0.1 (latest)</option><option value="./k_tools_easy_material_replacer/add-on-k-tools-easy-material-replacer-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="10.9 KB" data-compat="4.2.0" data-version="1.0.0">1.0.0</option></select>
+          </div>
         </div>
-        <p class="card-description">An easier way to extend move ore remove gaps from your scene animation.</p>
+        <p class="card-description">Batch replacement of materials of selected Objets.</p>
+        
+        <div class="card-links">
+          
+          
+            <a href="https://kezives.gumroad.com/l/k-tools-mode-highlight" target="_blank" class="btn-website" title="Buy on Gumroad">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-gumroad"><circle cx="12" cy="12" r="10"></circle><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+            </a>
+        </div>
         <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.5.0+</strong></div>
+          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
           <div class="card-actions">
-            <a href="https://github.com/r-kez/k_tools_animation_retimer/tree/main" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_animation_retimer/add-on-k-tools-animation-retimer-v1.0.5.zip?repository=.%2Findex.json&blender_version_min=4.5.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="animation">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Animation</span>
-          </div>
-          <h3 class="card-title">Animation Retimer</h3>
-          <div class="card-version">v1.1.0 &bull; 18.2 KB</div>
-        </div>
-        <p class="card-description">An easier way to extend move ore remove gaps from your scene animation.</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.5.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://github.com/r-kez/k_tools_animation_retimer/tree/main" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_animation_retimer/add-on-k-tools-animation-retimer-v1.1.0.zip?repository=.%2Findex.json&blender_version_min=4.5.0" class="btn-download">
+            <a href="./k_tools_easy_material_replacer/add-on-k-tools-easy-material-replacer-v1.0.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -577,19 +603,23 @@
             <span class="tag">Animation</span>
           </div>
           <h3 class="card-title">K-Tools: Animation Retimer</h3>
-          <div class="card-version">v1.1.1 &bull; 17.0 KB</div>
+          <div class="card-version-wrapper">
+            <div class="card-version">v1.1.1 &bull; 17.0 KB</div>
+            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_animation_retimer/add-on-k-tools-animation-retimer-v1.1.1.zip?repository=.%2Findex.json&blender_version_min=4.5.0" data-size="17.0 KB" data-compat="4.5.0" data-version="1.1.1">1.1.1 (latest)</option><option value="./k_tools_animation_retimer/add-on-k-tools-animation-retimer-v1.1.0.zip?repository=.%2Findex.json&blender_version_min=4.5.0" data-size="18.2 KB" data-compat="4.5.0" data-version="1.1.0">1.1.0</option><option value="./k_tools_animation_retimer/add-on-k-tools-animation-retimer-v1.0.5.zip?repository=.%2Findex.json&blender_version_min=4.5.0" data-size="16.5 KB" data-compat="4.5.0" data-version="1.0.5">1.0.5</option></select>
+          </div>
         </div>
         <p class="card-description">An easier way to extend move ore remove gaps from your scene animation.</p>
+        
+        <div class="card-links">
+          
+          
+            <a href="https://github.com/r-kez/k_tools_animation_retimer" target="_blank" class="btn-website" title="View on GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            </a>
+        </div>
         <div class="card-meta">
           <div class="compatibility">Blender <strong>4.5.0+</strong></div>
           <div class="card-actions">
-            <a href="https://github.com/r-kez/k_tools_animation_retimer/tree/main" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
             <a href="./k_tools_animation_retimer/add-on-k-tools-animation-retimer-v1.1.1.zip?repository=.%2Findex.json&blender_version_min=4.5.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -608,12 +638,15 @@
             <span class="tag">3D View</span>
           </div>
           <h3 class="card-title">K-Tools: Ghost Volume</h3>
-          <div class="card-version">v1.0.0 &bull; 24.2 KB</div>
+          <div class="card-version-wrapper">
+            <div class="card-version">v1.0.0 &bull; 24.2 KB</div>
+            
+          </div>
         </div>
         <p class="card-description">High-precision physical volume prototyping with Ghost Proxy technology</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
+        
+        <div class="card-links">
+          
             <a href="https://github.com/r-kez/k_tools_ghost_volume" target="_blank" class="btn-website" title="Visit Website">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -621,69 +654,12 @@
                 <line x1="10" y1="14" x2="21" y2="3"></line>
               </svg>
             </a>
+          
+        </div>
+        <div class="card-meta">
+          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
+          <div class="card-actions">
             <a href="./k_tools_calculate_volume/add-on-k-tools-calculate-volume-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="material">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Material</span>
-          </div>
-          <h3 class="card-title">K-Tools Easy Material Replacer</h3>
-          <div class="card-version">v1.0.0 &bull; 10.9 KB</div>
-        </div>
-        <p class="card-description">Batch replacement of materials of selected Objets.</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k-tools-mode-highlight" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_easy_material_replacer/add-on-k-tools-easy-material-replacer-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="material">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Material</span>
-          </div>
-          <h3 class="card-title">K-Tools Easy Material Replacer</h3>
-          <div class="card-version">v1.0.1 &bull; 26.5 KB</div>
-        </div>
-        <p class="card-description">Batch replacement of materials of selected Objets.</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k-tools-mode-highlight" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_easy_material_replacer/add-on-k-tools-easy-material-replacer-v1.0.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -701,19 +677,16 @@
             <span class="tag">Animation</span><span class="tag">Sequencer</span>
           </div>
           <h3 class="card-title">K-Tools: Kanvas (WIP)</h3>
-          <div class="card-version">v1.0.0 &bull; 49.7 KB</div>
+          <div class="card-version-wrapper">
+            <div class="card-version">v1.0.0 &bull; 49.7 KB</div>
+            
+          </div>
         </div>
         <p class="card-description">This is another extension</p>
+        
         <div class="card-meta">
           <div class="compatibility">Blender <strong>4.2.0+</strong></div>
           <div class="card-actions">
-            <a href="#" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
             <a href="./k_tools_kanvas/add-on-k-tools-kanvas-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -732,19 +705,23 @@
             <span class="tag">3D View</span>
           </div>
           <h3 class="card-title">K-Tools: Lock View to Object</h3>
-          <div class="card-version">v1.0.0 &bull; 2.9 KB</div>
+          <div class="card-version-wrapper">
+            <div class="card-version">v1.0.0 &bull; 2.9 KB</div>
+            
+          </div>
         </div>
         <p class="card-description">Make the Vewport Camera automatically follow a desired Moving Object</p>
+        
+        <div class="card-links">
+          
+          
+            <a href="https://kezives.gumroad.com/l/k-tools-lock_to_object" target="_blank" class="btn-website" title="Buy on Gumroad">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-gumroad"><circle cx="12" cy="12" r="10"></circle><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+            </a>
+        </div>
         <div class="card-meta">
           <div class="compatibility">Blender <strong>4.2.0+</strong></div>
           <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k-tools-lock_to_object" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
             <a href="./k_tools_lock_view_to_object/add-on-k-tools-lock-view-to-object-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -763,19 +740,23 @@
             <span class="tag">3D View</span>
           </div>
           <h3 class="card-title">K-Tools: Lock Viewport to Object</h3>
-          <div class="card-version">v1.0.0 &bull; 2.8 KB</div>
+          <div class="card-version-wrapper">
+            <div class="card-version">v1.0.0 &bull; 2.8 KB</div>
+            
+          </div>
         </div>
         <p class="card-description">Makes the Viewport Camera automatically follow a desired object.</p>
+        
+        <div class="card-links">
+          
+          
+            <a href="https://extensions.blender.org/author/1636/" target="_blank" class="btn-website" title="Blender Extensions">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-blender"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            </a>
+        </div>
         <div class="card-meta">
           <div class="compatibility">Blender <strong>4.2.0+</strong></div>
           <div class="card-actions">
-            <a href="https://extensions.blender.org/author/1636/" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
             <a href="./k_tools_lock_viewport_to_object/add-on-k-tools-lock-viewport-to-object-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -794,267 +775,23 @@
             <span class="tag">3D View</span>
           </div>
           <h3 class="card-title">K-Tools: Mode Highlight</h3>
-          <div class="card-version">v1.0.7 &bull; 4.6 KB</div>
+          <div class="card-version-wrapper">
+            <div class="card-version">v1.1.6 &bull; 38.6 KB</div>
+            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="38.6 KB" data-compat="4.2.0" data-version="1.1.6">1.1.6 (latest)</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="13.0 KB" data-compat="4.2.0" data-version="1.1.5">1.1.5</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.4.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.7 KB" data-compat="4.2.0" data-version="1.1.4">1.1.4</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.3.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.3 KB" data-compat="4.2.0" data-version="1.1.3">1.1.3</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.3 KB" data-compat="4.2.0" data-version="1.1.2">1.1.2</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.2 KB" data-compat="4.2.0" data-version="1.1.0">1.1.0</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.9.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.2 KB" data-compat="4.2.0" data-version="1.0.9">1.0.9</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.8.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="4.6 KB" data-compat="4.2.0" data-version="1.0.8">1.0.8</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.7.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="4.6 KB" data-compat="4.2.0" data-version="1.0.7">1.0.7</option></select>
+          </div>
         </div>
         <p class="card-description">Automatically change the header color based on the current mode</p>
+        
+        <div class="card-links">
+          
+          
+            <a href="https://kezives.gumroad.com/l/k-tools-mode-highlight" target="_blank" class="btn-website" title="Buy on Gumroad">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-gumroad"><circle cx="12" cy="12" r="10"></circle><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+            </a>
+        </div>
         <div class="card-meta">
           <div class="compatibility">Blender <strong>4.2.0+</strong></div>
           <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k-tools-mode-highlight" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.7.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools: Mode Highlight</h3>
-          <div class="card-version">v1.0.8 &bull; 4.6 KB</div>
-        </div>
-        <p class="card-description">Automatically change the header color based on the current mode</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k-tools-mode-highlight" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.8.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools: Mode Highlight</h3>
-          <div class="card-version">v1.0.9 &bull; 11.2 KB</div>
-        </div>
-        <p class="card-description">Automatically change the header color based on the current mode</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k-tools-mode-highlight" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.9.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools: Mode Highlight</h3>
-          <div class="card-version">v1.1.0 &bull; 11.2 KB</div>
-        </div>
-        <p class="card-description">Automatically change the header color based on the current mode</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k-tools-mode-highlight" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools: Mode Highlight</h3>
-          <div class="card-version">v1.1.2 &bull; 11.3 KB</div>
-        </div>
-        <p class="card-description">Automatically change the header color based on the current mode</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k-tools-mode-highlight" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools: Mode Highlight</h3>
-          <div class="card-version">v1.1.3 &bull; 11.3 KB</div>
-        </div>
-        <p class="card-description">Automatically change the header color based on the current mode</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k-tools-mode-highlight" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.3.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools: Mode Highlight</h3>
-          <div class="card-version">v1.1.4 &bull; 11.7 KB</div>
-        </div>
-        <p class="card-description">Automatically change the header color based on the current mode</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k-tools-mode-highlight" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.4.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools: Mode Highlight</h3>
-          <div class="card-version">v1.1.5 &bull; 13.0 KB</div>
-        </div>
-        <p class="card-description">Automatically change the header color based on the current mode</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k-tools-mode-highlight" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools: Mode Highlight</h3>
-          <div class="card-version">v1.1.6 &bull; 38.6 KB</div>
-        </div>
-        <p class="card-description">Automatically change the header color based on the current mode</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k-tools-mode-highlight" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
             <a href="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1073,19 +810,16 @@
             <span class="tag">3D View</span><span class="tag">Interface</span>
           </div>
           <h3 class="card-title">K-Tools: Outliner & Viewport Assistant (WIP)</h3>
-          <div class="card-version">v1.0.0 &bull; 32.9 KB</div>
+          <div class="card-version-wrapper">
+            <div class="card-version">v1.0.0 &bull; 32.9 KB</div>
+            
+          </div>
         </div>
         <p class="card-description">Unified collection isolation, viewport management, custom grouping, and coloring suite</p>
+        
         <div class="card-meta">
           <div class="compatibility">Blender <strong>4.2.0+</strong></div>
           <div class="card-actions">
-            <a href="#" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
             <a href="./k_tools_outliner_viewport_assistant/add-on-k-tools-outliner-viewport-assistant-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1098,459 +832,29 @@
         </div>
       </div>
 
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools Render Preset Manager</h3>
-          <div class="card-version">v1.0.0 &bull; 34.6 KB</div>
-        </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k-tools-mode-highlight" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools Render Preset Manager</h3>
-          <div class="card-version">v1.0.1 &bull; 34.6 KB</div>
-        </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools Render Preset Manager</h3>
-          <div class="card-version">v1.0.5 &bull; 36.1 KB</div>
-        </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools Render Preset Manager</h3>
-          <div class="card-version">v1.0.6 &bull; 36.3 KB</div>
-        </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools Render Preset Manager</h3>
-          <div class="card-version">v1.0.8 &bull; 45.9 KB</div>
-        </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.8.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools Render Preset Manager</h3>
-          <div class="card-version">v1.0.9 &bull; 101.7 KB</div>
-        </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.9.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools: Render Preset Manager</h3>
-          <div class="card-version">v1.1.1 &bull; 53.5 KB</div>
-        </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.1.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools: Render Preset Manager</h3>
-          <div class="card-version">v1.1.2 &bull; 153.8 KB</div>
-        </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.1.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
       <div class="extension-card" data-tags="render">
         <div class="card-header">
           <div class="card-tags">
             <span class="tag">Render</span>
           </div>
           <h3 class="card-title">K-Tools: Render Preset Manager</h3>
-          <div class="card-version">v1.2.0 &bull; 71.7 KB</div>
+          <div class="card-version-wrapper">
+            <div class="card-version">v1.3.0 &bull; 82.6 KB</div>
+            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.3.0%20%282%29.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="82.6 KB" data-compat="4.2.0" data-version="1.3.0">1.3.0 (latest)</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.3.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="95.8 KB" data-compat="4.2.0" data-version="1.3.0">1.3.0</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="273.9 KB" data-compat="4.2.0" data-version="1.2.6">1.2.6</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.4.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="273.9 KB" data-compat="4.2.0" data-version="1.2.4">1.2.4</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.3.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="264.2 KB" data-compat="4.2.0" data-version="1.2.3">1.2.3</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="73.3 KB" data-compat="4.2.0" data-version="1.2.2">1.2.2</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="71.4 KB" data-compat="4.2.0" data-version="1.2.1">1.2.1</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="71.7 KB" data-compat="4.2.0" data-version="1.2.0">1.2.0</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.1.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="153.8 KB" data-compat="4.2.0" data-version="1.1.2">1.1.2</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.1.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="53.5 KB" data-compat="4.2.0" data-version="1.1.1">1.1.1</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.9.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="101.7 KB" data-compat="4.2.0" data-version="1.0.9">1.0.9</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.8.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="45.9 KB" data-compat="4.2.0" data-version="1.0.8">1.0.8</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="36.3 KB" data-compat="4.2.0" data-version="1.0.6">1.0.6</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="36.1 KB" data-compat="4.2.0" data-version="1.0.5">1.0.5</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="34.6 KB" data-compat="4.2.0" data-version="1.0.1">1.0.1</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="34.6 KB" data-compat="4.2.0" data-version="1.0.0">1.0.0</option></select>
+          </div>
         </div>
         <p class="card-description">Save and Load Blender's Settings</p>
+        
+        <div class="card-links">
+          
+          
+            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Buy on Gumroad">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-gumroad"><circle cx="12" cy="12" r="10"></circle><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+            </a>
+        </div>
         <div class="card-meta">
           <div class="compatibility">Blender <strong>4.2.0+</strong></div>
           <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="render">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Render</span>
-          </div>
-          <h3 class="card-title">K-Tools: Render Preset Manager</h3>
-          <div class="card-version">v1.2.1 &bull; 71.4 KB</div>
-        </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="render">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Render</span>
-          </div>
-          <h3 class="card-title">K-Tools: Render Preset Manager</h3>
-          <div class="card-version">v1.2.2 &bull; 73.3 KB</div>
-        </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="render">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Render</span>
-          </div>
-          <h3 class="card-title">K-Tools: Render Preset Manager</h3>
-          <div class="card-version">v1.2.3 &bull; 264.2 KB</div>
-        </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.3.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="render">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Render</span>
-          </div>
-          <h3 class="card-title">K-Tools: Render Preset Manager</h3>
-          <div class="card-version">v1.2.4 &bull; 273.9 KB</div>
-        </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.4.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="render">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Render</span>
-          </div>
-          <h3 class="card-title">K-Tools: Render Preset Manager</h3>
-          <div class="card-version">v1.2.6 &bull; 273.9 KB</div>
-        </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="render">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Render</span>
-          </div>
-          <h3 class="card-title">K-Tools: Render Preset Manager</h3>
-          <div class="card-version">v1.3.0 &bull; 82.6 KB</div>
-        </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
             <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.3.0%20%282%29.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1563,26 +867,34 @@
         </div>
       </div>
 
-      <div class="extension-card" data-tags="render">
+      <div class="extension-card" data-tags="3d view">
         <div class="card-header">
           <div class="card-tags">
-            <span class="tag">Render</span>
+            <span class="tag">3D View</span>
           </div>
-          <h3 class="card-title">K-Tools: Render Preset Manager</h3>
-          <div class="card-version">v1.3.0 &bull; 95.8 KB</div>
+          <h3 class="card-title">K-Tools: Sync | Lock Viewport</h3>
+          <div class="card-version-wrapper">
+            <div class="card-version">v2.8.1 &bull; 74.3 KB</div>
+            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_view_sync/add-on-k-tools-view-sync-v2.8.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="74.3 KB" data-compat="4.2.0" data-version="2.8.1">2.8.1 (latest)</option><option value="./k_tools_view_sync/add-on-k-tools-view-sync-v2.7.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="45.7 KB" data-compat="4.2.0" data-version="2.7.0">2.7.0</option><option value="./k_tools_view_sync/add-on-k-tools-view-sync-v2.6.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="45.2 KB" data-compat="4.2.0" data-version="2.6.5">2.6.5</option><option value="./k_tools_view_sync/add-on-k-tools-view-sync-v2.6.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="18.9 KB" data-compat="4.2.0" data-version="2.6.0">2.6.0</option></select>
+          </div>
         </div>
-        <p class="card-description">Save and Load Blender's Settings</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_render_preset_manager" target="_blank" class="btn-website" title="Visit Website">
+        <p class="card-description">Sync or Lock multiple viewports at once in real-time</p>
+        
+        <div class="card-links">
+          
+            <a href="https://kezives.gumroad.com/l/Sync-Lock_Viewport" target="_blank" class="btn-website" title="Visit Website">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                 <polyline points="15 3 21 3 21 9"></polyline>
                 <line x1="10" y1="14" x2="21" y2="3"></line>
               </svg>
             </a>
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.3.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
+          
+        </div>
+        <div class="card-meta">
+          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
+          <div class="card-actions">
+            <a href="./k_tools_view_sync/add-on-k-tools-view-sync-v2.8.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -1600,267 +912,23 @@
             <span class="tag">Material</span>
           </div>
           <h3 class="card-title">K-Tools: Texture Map Loader</h3>
-          <div class="card-version">v1.0.0 &bull; 449.5 KB</div>
-        </div>
-        <p class="card-description"> An easy way to load Texture Sets in your Material</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_texture_map_loader" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
+          <div class="card-version-wrapper">
+            <div class="card-version">v1.6.0 &bull; 46.8 MB</div>
+            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.6.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="46.8 MB" data-compat="4.2.0" data-version="1.6.0">1.6.0 (latest)</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.5.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="3.6 MB" data-compat="4.2.0" data-version="1.5.5">1.5.5</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.5.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="1.1 MB" data-compat="4.2.0" data-version="1.5.0">1.5.0</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.1.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="52.6 MB" data-compat="4.2.0" data-version="1.1.2">1.1.2</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.9.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="768.8 KB" data-compat="4.2.0" data-version="1.0.9">1.0.9</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.7.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="768.8 KB" data-compat="4.2.0" data-version="1.0.8">1.0.8</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="973.9 KB" data-compat="4.2.0" data-version="1.0.6">1.0.6</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="1.4 MB" data-compat="4.2.0" data-version="1.0.5">1.0.5</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="449.5 KB" data-compat="4.2.0" data-version="1.0.0">1.0.0</option></select>
           </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="material">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Material</span>
-          </div>
-          <h3 class="card-title">K-Tools: Texture Map Loader</h3>
-          <div class="card-version">v1.0.5 &bull; 1.4 MB</div>
-        </div>
-        <p class="card-description"> An easy way to load Texture Sets in your Material</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_texture_map_loader" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="material">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Material</span>
-          </div>
-          <h3 class="card-title">K-Tools: Texture Map Loader</h3>
-          <div class="card-version">v1.0.6 &bull; 973.9 KB</div>
         </div>
         <p class="card-description"> An easy way to load Texture Sets in your Shader Material</p>
+        
+        <div class="card-links">
+          
+          
+            <a href="https://kezives.gumroad.com/l/k_tools_texture_map_loader" target="_blank" class="btn-website" title="Buy on Gumroad">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-gumroad"><circle cx="12" cy="12" r="10"></circle><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+            </a>
+        </div>
         <div class="card-meta">
           <div class="compatibility">Blender <strong>4.2.0+</strong></div>
           <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_texture_map_loader" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="material">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Material</span>
-          </div>
-          <h3 class="card-title">K-Tools: Texture Map Loader</h3>
-          <div class="card-version">v1.0.8 &bull; 768.8 KB</div>
-        </div>
-        <p class="card-description"> An easy way to load Texture Sets in your Shader Material</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_texture_map_loader" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.7.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="material">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Material</span>
-          </div>
-          <h3 class="card-title">K-Tools: Texture Map Loader</h3>
-          <div class="card-version">v1.0.9 &bull; 768.8 KB</div>
-        </div>
-        <p class="card-description"> An easy way to load Texture Sets in your Shader Material</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_texture_map_loader" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.9.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="material">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Material</span>
-          </div>
-          <h3 class="card-title">K-Tools: Texture Map Loader</h3>
-          <div class="card-version">v1.1.2 &bull; 52.6 MB</div>
-        </div>
-        <p class="card-description"> An easy way to load Texture Sets in your Shader Material</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_texture_map_loader" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.1.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="material">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Material</span>
-          </div>
-          <h3 class="card-title">K-Tools: Texture Map Loader</h3>
-          <div class="card-version">v1.5.0 &bull; 1.1 MB</div>
-        </div>
-        <p class="card-description"> An easy way to load Texture Sets in your Shader Material</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_texture_map_loader" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.5.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="material">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Material</span>
-          </div>
-          <h3 class="card-title">K-Tools: Texture Map Loader</h3>
-          <div class="card-version">v1.5.5 &bull; 3.6 MB</div>
-        </div>
-        <p class="card-description"> An easy way to load Texture Sets in your Shader Material</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_texture_map_loader" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.5.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="material">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">Material</span>
-          </div>
-          <h3 class="card-title">K-Tools: Texture Map Loader</h3>
-          <div class="card-version">v1.6.0 &bull; 46.8 MB</div>
-        </div>
-        <p class="card-description"> An easy way to load Texture Sets in your Shader Material</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/k_tools_texture_map_loader" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
             <a href="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.6.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1879,12 +947,15 @@
             <span class="tag">3D View</span>
           </div>
           <h3 class="card-title">K-Tools: Velocity Path</h3>
-          <div class="card-version">v1.0.0 &bull; 19.3 KB</div>
+          <div class="card-version-wrapper">
+            <div class="card-version">v1.0.0 &bull; 19.3 KB</div>
+            
+          </div>
         </div>
         <p class="card-description">Displays the path and velocity of a desired object.</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
+        
+        <div class="card-links">
+          
             <a href="https://extensions.blender.org/author/1636/" target="_blank" class="btn-website" title="Visit Website">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -1892,131 +963,12 @@
                 <line x1="10" y1="14" x2="21" y2="3"></line>
               </svg>
             </a>
+          
+        </div>
+        <div class="card-meta">
+          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
+          <div class="card-actions">
             <a href="./k_tools_velocity_path/add-on-k-tools-velocity-path-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">Sync | Lock Viewport</h3>
-          <div class="card-version">v2.6.0 &bull; 18.9 KB</div>
-        </div>
-        <p class="card-description">Sync or Lock multiple viewports at once in real-time</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/Sync-Lock_Viewport" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_view_sync/add-on-k-tools-view-sync-v2.6.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">Sync | Lock Viewport</h3>
-          <div class="card-version">v2.6.5 &bull; 45.2 KB</div>
-        </div>
-        <p class="card-description">Sync or Lock multiple viewports at once in real-time</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/Sync-Lock_Viewport" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_view_sync/add-on-k-tools-view-sync-v2.6.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">Sync | Lock Viewport</h3>
-          <div class="card-version">v2.7.0 &bull; 45.7 KB</div>
-        </div>
-        <p class="card-description">Sync or Lock multiple viewports at once in real-time</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/Sync-Lock_Viewport" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_view_sync/add-on-k-tools-view-sync-v2.7.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
-              Download
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="extension-card" data-tags="3d view">
-        <div class="card-header">
-          <div class="card-tags">
-            <span class="tag">3D View</span>
-          </div>
-          <h3 class="card-title">K-Tools: Sync | Lock Viewport</h3>
-          <div class="card-version">v2.8.1 &bull; 74.3 KB</div>
-        </div>
-        <p class="card-description">Sync or Lock multiple viewports at once in real-time</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
-            <a href="https://kezives.gumroad.com/l/Sync-Lock_Viewport" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <a href="./k_tools_view_sync/add-on-k-tools-view-sync-v2.8.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -2034,12 +986,15 @@
             <span class="tag">3D View</span><span class="tag">Render</span>
           </div>
           <h3 class="card-title">K-Tools: Visibility Check</h3>
-          <div class="card-version">v2.5.3 &bull; 5.6 KB</div>
+          <div class="card-version-wrapper">
+            <div class="card-version">v2.5.3 &bull; 5.6 KB</div>
+            
+          </div>
         </div>
         <p class="card-description">Check for mismatched objects in viewport and render view</p>
-        <div class="card-meta">
-          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
-          <div class="card-actions">
+        
+        <div class="card-links">
+          
             <a href="https://github.com/r-kez/k_tools_visibility_check/issues" target="_blank" class="btn-website" title="Visit Website">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -2047,6 +1002,11 @@
                 <line x1="10" y1="14" x2="21" y2="3"></line>
               </svg>
             </a>
+          
+        </div>
+        <div class="card-meta">
+          <div class="compatibility">Blender <strong>4.2.0+</strong></div>
+          <div class="card-actions">
             <a href="./k_tools_visibility_check/add-on-k-tools-visibility-check-v2.5.3.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -2065,19 +1025,16 @@
             <span class="tag">Animation</span><span class="tag">Sequencer</span>
           </div>
           <h3 class="card-title">K-Tools: Volume Packing</h3>
-          <div class="card-version">v1.1.0 &bull; 19.6 KB</div>
+          <div class="card-version-wrapper">
+            <div class="card-version">v1.1.0 &bull; 19.6 KB</div>
+            
+          </div>
         </div>
         <p class="card-description">This is another extension</p>
+        
         <div class="card-meta">
           <div class="compatibility">Blender <strong>4.2.0+</strong></div>
           <div class="card-actions">
-            <a href="#" target="_blank" class="btn-website" title="Visit Website">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
             <a href="./k_tools_volume_packing/add-on-k-tools-volume-packing-v1.1.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -2098,6 +1055,21 @@
   </div>
 
   <script>
+    function changeVersion(selectElement) {
+      const card = selectElement.closest(".extension-card");
+      const option = selectElement.options[selectElement.selectedIndex];
+      const version = option.getAttribute("data-version");
+      const size = option.getAttribute("data-size");
+      const compat = option.getAttribute("data-compat");
+      const url = option.value;
+      
+      card.querySelector(".card-version").innerHTML = `v${version} &bull; ${size}`;
+      card.querySelector(".compatibility strong").textContent = `${compat}+`;
+      
+      const downloadBtn = card.querySelector(".btn-download");
+      downloadBtn.href = url;
+    }
+
     function copyRepoUrl() {
       const copyText = document.getElementById("repoUrl");
       copyText.select();
@@ -2127,23 +1099,29 @@
         const filterValue = btn.getAttribute("data-filter");
 
         cards.forEach(card => {
-          const cardTags = card.getAttribute("data-tags").split(",");
-          if (filterValue === "all" || cardTags.includes(filterValue)) {
-            card.classList.remove("hidden");
-            // Smooth fade-in
-            setTimeout(() => {
-              card.style.opacity = "1";
-              card.style.transform = "translateY(0)";
-            }, 10);
-          } else {
-            card.style.opacity = "0";
-            card.style.transform = "translateY(10px)";
-            // Hide display after transition completes
-            setTimeout(() => {
-              card.classList.add("hidden");
-            }, 300);
-          }
+          card.style.opacity = "0";
+          card.style.transform = "scale(0.95) translateY(10px)";
         });
+
+        setTimeout(() => {
+          cards.forEach(card => {
+            const cardTags = card.getAttribute("data-tags").split(",");
+            if (filterValue === "all" || cardTags.includes(filterValue)) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+
+          setTimeout(() => {
+            cards.forEach(card => {
+              if (!card.classList.contains("hidden")) {
+                card.style.opacity = "1";
+                card.style.transform = "scale(1) translateY(0)";
+              }
+            });
+          }, 30);
+        }, 250);
       });
     });
   </script>
