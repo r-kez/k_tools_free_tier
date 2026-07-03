@@ -7,6 +7,46 @@
       "id": "k_tools_animation_retimer",
       "name": "Animation Retimer",
       "tagline": "An easier way to extend move ore remove gaps from your scene animation.",
+      "version": "1.0.5",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3d@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.5.0",
+      "website": "https://github.com/r-kez/k_tools_animation_retimer/tree/main",
+      "tags": [
+        "Animation"
+      ],
+      "archive_url": "./k_tools_animation_retimer/add-on-k-tools-animation-retimer-v1.0.5.zip",
+      "archive_size": 16850,
+      "archive_hash": "sha256:c828d5a7e12e3d776833d67075559d6939d57ba60120c8b25305f1ae4f6bd959"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_animation_retimer",
+      "name": "Animation Retimer",
+      "tagline": "An easier way to extend move ore remove gaps from your scene animation.",
+      "version": "1.1.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3d@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.5.0",
+      "website": "https://github.com/r-kez/k_tools_animation_retimer/tree/main",
+      "tags": [
+        "Animation"
+      ],
+      "archive_url": "./k_tools_animation_retimer/add-on-k-tools-animation-retimer-v1.1.0.zip",
+      "archive_size": 18630,
+      "archive_hash": "sha256:f4fa49b37f3af7879f546e9e5356a365be97f7f197a48d129bee3c9d15549a72"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_animation_retimer",
+      "name": "K-Tools: Animation Retimer",
+      "tagline": "An easier way to extend move ore remove gaps from your scene animation.",
       "version": "1.1.1",
       "type": "add-on",
       "maintainer": "Robert Kezives <kezives3d@gmail.com>",
@@ -19,8 +59,8 @@
         "Animation"
       ],
       "archive_url": "./k_tools_animation_retimer/add-on-k-tools-animation-retimer-v1.1.1.zip",
-      "archive_size": 17351,
-      "archive_hash": "sha256:faafd3f5c031555c754dd59b0754d699a832a06eabb2f9446e7a7f3e45f4fb32"
+      "archive_size": 17359,
+      "archive_hash": "sha256:3a4797988262f8e85f1225cf29bb522fbf434d76d9a7f9c7af6d8bd32816f145"
     },
     {
       "schema_version": "1.0.0",
@@ -44,9 +84,9 @@
     },
     {
       "schema_version": "1.0.0",
-      "id": "k_tools_collection_helper",
-      "name": "K-Tools Collection Helper",
-      "tagline": "O don't know much about yet",
+      "id": "k_tools_easy_material_replacer",
+      "name": "K-Tools Easy Material Replacer",
+      "tagline": "Batch replacement of materials of selected Objets.",
       "version": "1.0.0",
       "type": "add-on",
       "maintainer": "Robert Kezives <kezives3D@gmail.com>",
@@ -56,31 +96,11 @@
       "blender_version_min": "4.2.0",
       "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
       "tags": [
-        "3D View"
+        "Material"
       ],
-      "archive_url": "./k_tools_collection_helper/add-on-k-tools-collection-helper-v1.0.0.zip",
-      "archive_size": 10557,
-      "archive_hash": "sha256:ae0f15b4750ae3c3ebad19c0fb0a69321d558dcc3469cd3472308408ce104c5d"
-    },
-    {
-      "schema_version": "1.0.0",
-      "id": "k_tools_color_by_collection",
-      "name": "K-Tools Color by Collection",
-      "tagline": "Set a different color for each Collection in the scene.",
-      "version": "1.0.5",
-      "type": "add-on",
-      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
-      "license": [
-        "SPDX:GPL-3.0-or-later"
-      ],
-      "blender_version_min": "4.2.0",
-      "website": "https://extensions.blender.org/author/1636/",
-      "tags": [
-        "3D View"
-      ],
-      "archive_url": "./k_tools_color_by_collection/add-on-k-tools-color-by-collection-v1.0.5.zip",
-      "archive_size": 4944,
-      "archive_hash": "sha256:7330cf321cd3717330765b7506233be989292a1e90b3cd2aac3e256948169b10"
+      "archive_url": "./k_tools_easy_material_replacer/add-on-k-tools-easy-material-replacer-v1.0.0.zip",
+      "archive_size": 11121,
+      "archive_hash": "sha256:50824cb0f7280b130c9e59e0cc53834e4f75a6bce3fc0f6ef7f9870e8a0035fd"
     },
     {
       "schema_version": "1.0.0",
@@ -104,28 +124,8 @@
     },
     {
       "schema_version": "1.0.0",
-      "id": "k_tools_isolate_assistant",
-      "name": "K-Tools: Isolate Assistant",
-      "tagline": "Isolate collections or object types with ease",
-      "version": "1.0.0",
-      "type": "add-on",
-      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
-      "license": [
-        "SPDX:GPL-3.0-or-later"
-      ],
-      "blender_version_min": "4.2.0",
-      "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
-      "tags": [
-        "3D View"
-      ],
-      "archive_url": "./k_tools_isolate_assistant/add-on-k-tools-isolate-assistant-v1.0.0.zip",
-      "archive_size": 16393,
-      "archive_hash": "sha256:f44c77cb1c6e238b2c079bfcc819be53f312bd2a98d860929db691ff6be7593f"
-    },
-    {
-      "schema_version": "1.0.0",
       "id": "k_tools_kanvas",
-      "name": "K-Tools: Kanvas",
+      "name": "K-Tools: Kanvas (WIP)",
       "tagline": "This is another extension",
       "version": "1.0.0",
       "type": "add-on",
@@ -139,8 +139,8 @@
         "Sequencer"
       ],
       "archive_url": "./k_tools_kanvas/add-on-k-tools-kanvas-v1.0.0.zip",
-      "archive_size": 50850,
-      "archive_hash": "sha256:35d51116244f2bbda09e869c1eaa2fdc068f1a373721bcfb1540b2755f4a839b"
+      "archive_size": 50859,
+      "archive_hash": "sha256:08f917894ac9965dc1ceac871bec14ee38658af34a7385068cd137bf39980c09"
     },
     {
       "schema_version": "1.0.0",
@@ -187,6 +187,166 @@
       "id": "k_tools_mode_highlight",
       "name": "K-Tools: Mode Highlight",
       "tagline": "Automatically change the header color based on the current mode",
+      "version": "1.0.7",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.7.zip",
+      "archive_size": 4666,
+      "archive_hash": "sha256:21b089cc7c05ae83aaeaa3b6d8ec4bc0bdf5f6a520c3be3ee20e1ff961ad7893"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_mode_highlight",
+      "name": "K-Tools: Mode Highlight",
+      "tagline": "Automatically change the header color based on the current mode",
+      "version": "1.0.8",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.8.zip",
+      "archive_size": 4666,
+      "archive_hash": "sha256:7d1e680b0b1d313a1e874bd7f3b1c45503c1207f402da26284cbfddc1426c212"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_mode_highlight",
+      "name": "K-Tools: Mode Highlight",
+      "tagline": "Automatically change the header color based on the current mode",
+      "version": "1.0.9",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.9.zip",
+      "archive_size": 11444,
+      "archive_hash": "sha256:c742549124d17634b212d0350e02ec3b26ac941f018ea63f9aea5fc13851db29"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_mode_highlight",
+      "name": "K-Tools: Mode Highlight",
+      "tagline": "Automatically change the header color based on the current mode",
+      "version": "1.1.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.0.zip",
+      "archive_size": 11443,
+      "archive_hash": "sha256:e51a99b9336f877f263dea7e1a9174df6319722d1fb2fc50f6fb0b6ef9d67855"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_mode_highlight",
+      "name": "K-Tools: Mode Highlight",
+      "tagline": "Automatically change the header color based on the current mode",
+      "version": "1.1.2",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.2.zip",
+      "archive_size": 11593,
+      "archive_hash": "sha256:8468648e8c635fd0c68d3fb7570655188fe284d5519a662ddd84acb4cda3c470"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_mode_highlight",
+      "name": "K-Tools: Mode Highlight",
+      "tagline": "Automatically change the header color based on the current mode",
+      "version": "1.1.3",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.3.zip",
+      "archive_size": 11593,
+      "archive_hash": "sha256:45b7ff287f6a08fc4ffa0a8533beb9110255ed6a4570cf72b84ba2144f6a0e3a"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_mode_highlight",
+      "name": "K-Tools: Mode Highlight",
+      "tagline": "Automatically change the header color based on the current mode",
+      "version": "1.1.4",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.4.zip",
+      "archive_size": 12017,
+      "archive_hash": "sha256:6a19bd593bca433626eac2ffed3c6a870bdbd1379715fe674d6eb201e366f6e7"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_mode_highlight",
+      "name": "K-Tools: Mode Highlight",
+      "tagline": "Automatically change the header color based on the current mode",
+      "version": "1.1.5",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.5.zip",
+      "archive_size": 13305,
+      "archive_hash": "sha256:eae884fe1f34f0453d23b0b254ab85a2cd3e85b7b95dbf867a65fd7370c804c4"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_mode_highlight",
+      "name": "K-Tools: Mode Highlight",
+      "tagline": "Automatically change the header color based on the current mode",
       "version": "1.1.6",
       "type": "add-on",
       "maintainer": "Robert Kezives <kezives3D@gmail.com>",
@@ -201,6 +361,371 @@
       "archive_url": "./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.6.zip",
       "archive_size": 39519,
       "archive_hash": "sha256:2c423fa0edf1f40c911fbc6a3f72447b26ca46dc1a18939eb972773151f8b284"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_outliner_viewport_assistant",
+      "name": "K-Tools: Outliner & Viewport Assistant (WIP)",
+      "tagline": "Unified collection isolation, viewport management, custom grouping, and coloring suite",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "tags": [
+        "3D View",
+        "Interface"
+      ],
+      "archive_url": "./k_tools_outliner_viewport_assistant/add-on-k-tools-outliner-viewport-assistant-v1.0.0.zip",
+      "archive_size": 33720,
+      "archive_hash": "sha256:0a6586d56fcd723106c6d0d828dbe8cf16917be2f152d94df707f472630c64b4"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k-tools-mode-highlight",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.0.zip",
+      "archive_size": 35471,
+      "archive_hash": "sha256:d54ba31805b6b72fc5e358b1f633f839d1704381b9b42ef70ecfe9c4ea94e465"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.0.1",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.1.zip",
+      "archive_size": 35381,
+      "archive_hash": "sha256:0da640b6ca6f7e34c26d06e35c062add6a9ea5cfc6f7c41c394461d63d5ea5e1"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.0.5",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.5.zip",
+      "archive_size": 37015,
+      "archive_hash": "sha256:d42baa655ec7a8ccb0b95e8c090e706cf1e4bf7687bab0cb103f7fbadb9f728c"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.0.6",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.6.zip",
+      "archive_size": 37210,
+      "archive_hash": "sha256:a6d940f94489e3b58a040d91be93828752afa3035ac2badb35a665316caf8610"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.0.8",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.8.zip",
+      "archive_size": 47028,
+      "archive_hash": "sha256:7c3ec5745026f586ece54cb450d8b348a5bc059888fb46301c027ac9a2c4a935"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.0.9",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.9.zip",
+      "archive_size": 104090,
+      "archive_hash": "sha256:f29e3fe922152463095565472ea4b4d0289d50bd98f03c686d504215d4be517a"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools: Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.1.1",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.1.1.zip",
+      "archive_size": 54772,
+      "archive_hash": "sha256:2ef9d7ad94bce0ff2e811677230a5daa4f8fc607fa1123478d923f624fa933d0"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools: Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.1.2",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.1.2.zip",
+      "archive_size": 157510,
+      "archive_hash": "sha256:7356294a4ed7082e9a8db7bdc1f942666b150677e5c6aaebea784888d41dd2ef"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools: Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.2.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "Render"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.0.zip",
+      "archive_size": 73439,
+      "archive_hash": "sha256:de743f5c7cfd7a7068dd37f916873a5b2e7f32228d83d8167a1116890099c03a"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools: Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.2.1",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "Render"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.1.zip",
+      "archive_size": 73123,
+      "archive_hash": "sha256:5ded792d8e7075d55defe9c5481510e00b96242eb9f4b17b81d60e717ead3dbb"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools: Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.2.2",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "Render"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.2.zip",
+      "archive_size": 75069,
+      "archive_hash": "sha256:024bc16b800a7fb54d2b986c79756b3214bbadef5a4f9999a55b6577e2d9d87f"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools: Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.2.3",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "Render"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.3.zip",
+      "archive_size": 270490,
+      "archive_hash": "sha256:24b6e81fdcc07a20bb449c2680668f42f45aac356b1c30002a50f23764d2a8f2"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools: Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.2.4",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "Render"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.4.zip",
+      "archive_size": 280424,
+      "archive_hash": "sha256:6e6e5c59f2d1244f4925b693f82f9a18d06062c26278fc642390a2df6d3ff671"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools: Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.2.6",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "Render"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.6.zip",
+      "archive_size": 280425,
+      "archive_hash": "sha256:df53e8a652017f1118f7af826a788dda6019fd07af2be265b2db7ed472eeea9e"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_render_preset_manager",
+      "name": "K-Tools: Render Preset Manager",
+      "tagline": "Save and Load Blender's Settings",
+      "version": "1.3.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_render_preset_manager",
+      "permissions": {
+        "files": "Import/export .JSON text files from/to disk"
+      },
+      "tags": [
+        "Render"
+      ],
+      "archive_url": "./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.3.0%20%282%29.zip",
+      "archive_size": 84603,
+      "archive_hash": "sha256:83b9bd96debc115a202aa3f718ad8215d2801caa237297765303223ff1b0aebc"
     },
     {
       "schema_version": "1.0.0",
@@ -227,23 +752,187 @@
     },
     {
       "schema_version": "1.0.0",
-      "id": "k_tools_render_queue",
-      "name": "K-Tools: Render Queue",
-      "tagline": "Advanced batch render manager with per-sequence profiles, overrides, and native video output",
+      "id": "k_tools_texture_map_loader",
+      "name": "K-Tools: Texture Map Loader",
+      "tagline": " An easy way to load Texture Sets in your Material",
       "version": "1.0.0",
       "type": "add-on",
       "maintainer": "Robert Kezives <kezives3D@gmail.com>",
       "license": [
         "SPDX:GPL-3.0-or-later"
       ],
-      "blender_version_min": "5.0.0",
-      "website": "https://kezives.gumroad.com/l/k_tools_render_queue",
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_texture_map_loader",
+      "permissions": {
+        "files": "Load Node Groups from disk"
+      },
       "tags": [
-        "Render"
+        "Material"
       ],
-      "archive_url": "./k_tools_render_queue/add-on-k-tools-render-queue-v1.0.0.zip",
-      "archive_size": 26613,
-      "archive_hash": "sha256:830ef6f4e1f8ef4c81dd08d61746b69aa338ec186546eac620c3c239eb1a209f"
+      "archive_url": "./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.0.zip",
+      "archive_size": 460332,
+      "archive_hash": "sha256:253fcab6355062d71a86be9b686736a14d6bcb9c0fb24a33122be1a27804f68a"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_texture_map_loader",
+      "name": "K-Tools: Texture Map Loader",
+      "tagline": " An easy way to load Texture Sets in your Material",
+      "version": "1.0.5",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_texture_map_loader",
+      "permissions": {
+        "files": "Load Node Groups from disk"
+      },
+      "tags": [
+        "Material"
+      ],
+      "archive_url": "./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.5.zip",
+      "archive_size": 1434962,
+      "archive_hash": "sha256:878932b073e176aa9e050481187d482948e9240f5d33e11f14e43e6f5dd808b3"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_texture_map_loader",
+      "name": "K-Tools: Texture Map Loader",
+      "tagline": " An easy way to load Texture Sets in your Shader Material",
+      "version": "1.0.6",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_texture_map_loader",
+      "permissions": {
+        "files": "Load Node Groups from disk"
+      },
+      "tags": [
+        "Material"
+      ],
+      "archive_url": "./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.6.zip",
+      "archive_size": 997307,
+      "archive_hash": "sha256:1904a765b9ab1887ca9da3d461f8833ddcc9419483f90357e196cdf5590a76a1"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_texture_map_loader",
+      "name": "K-Tools: Texture Map Loader",
+      "tagline": " An easy way to load Texture Sets in your Shader Material",
+      "version": "1.0.8",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_texture_map_loader",
+      "permissions": {
+        "files": "Load Node Groups from disk"
+      },
+      "tags": [
+        "Material"
+      ],
+      "archive_url": "./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.7.zip",
+      "archive_size": 787238,
+      "archive_hash": "sha256:9dbba97f545f320a46d622ebc4f67d48db69217177d7192560e10924cb52887b"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_texture_map_loader",
+      "name": "K-Tools: Texture Map Loader",
+      "tagline": " An easy way to load Texture Sets in your Shader Material",
+      "version": "1.0.9",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_texture_map_loader",
+      "permissions": {
+        "files": "Load Node Groups from disk"
+      },
+      "tags": [
+        "Material"
+      ],
+      "archive_url": "./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.9.zip",
+      "archive_size": 787239,
+      "archive_hash": "sha256:62e0fc38604cdc93959225380e2f70070adfe16da37b8c32fb2089f89a881495"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_texture_map_loader",
+      "name": "K-Tools: Texture Map Loader",
+      "tagline": " An easy way to load Texture Sets in your Shader Material",
+      "version": "1.1.2",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_texture_map_loader",
+      "permissions": {
+        "files": "Load Node Groups from disk"
+      },
+      "tags": [
+        "Material"
+      ],
+      "archive_url": "./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.1.2.zip",
+      "archive_size": 55117245,
+      "archive_hash": "sha256:84b50cdd20f7ddbde869661938ea4f97d23045fa4317576260141ea1034a1cfb"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_texture_map_loader",
+      "name": "K-Tools: Texture Map Loader",
+      "tagline": " An easy way to load Texture Sets in your Shader Material",
+      "version": "1.5.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_texture_map_loader",
+      "permissions": {
+        "files": "Load Node Groups from disk"
+      },
+      "tags": [
+        "Material"
+      ],
+      "archive_url": "./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.5.0.zip",
+      "archive_size": 1112095,
+      "archive_hash": "sha256:397237f886853b05fb9da2dba1f3f03cd65c172f3b74da9ae227f8584feaca8f"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_texture_map_loader",
+      "name": "K-Tools: Texture Map Loader",
+      "tagline": " An easy way to load Texture Sets in your Shader Material",
+      "version": "1.5.5",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_texture_map_loader",
+      "permissions": {
+        "files": "Load Node Groups from disk"
+      },
+      "tags": [
+        "Material"
+      ],
+      "archive_url": "./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.5.5.zip",
+      "archive_size": 3765842,
+      "archive_hash": "sha256:f31d9aacb2028174bc159bec54cc262e2bbcf3940466d47168a9e7aa8270909f"
     },
     {
       "schema_version": "1.0.0",
@@ -291,6 +980,66 @@
     {
       "schema_version": "1.0.0",
       "id": "k_tools_view_sync",
+      "name": "Sync | Lock Viewport",
+      "tagline": "Sync or Lock multiple viewports at once in real-time",
+      "version": "2.6.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/Sync-Lock_Viewport",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_view_sync/add-on-k-tools-view-sync-v2.6.0.zip",
+      "archive_size": 19346,
+      "archive_hash": "sha256:98605613e48198af383f342976ca454eaba00ab9541060c272e3784bd62fd5ee"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_view_sync",
+      "name": "Sync | Lock Viewport",
+      "tagline": "Sync or Lock multiple viewports at once in real-time",
+      "version": "2.6.5",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/Sync-Lock_Viewport",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_view_sync/add-on-k-tools-view-sync-v2.6.5.zip",
+      "archive_size": 46254,
+      "archive_hash": "sha256:9ef2cff46fe834f89bb8863d759f483180ef769ea905ed8596317fcbda764992"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_view_sync",
+      "name": "Sync | Lock Viewport",
+      "tagline": "Sync or Lock multiple viewports at once in real-time",
+      "version": "2.7.0",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/Sync-Lock_Viewport",
+      "tags": [
+        "3D View"
+      ],
+      "archive_url": "./k_tools_view_sync/add-on-k-tools-view-sync-v2.7.0.zip",
+      "archive_size": 46836,
+      "archive_hash": "sha256:c4de7444a9f90e3f641eced7a0ee148b04a50bf4d21eb1bc22077ac09eaa0edf"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_view_sync",
       "name": "K-Tools: Sync | Lock Viewport",
       "tagline": "Sync or Lock multiple viewports at once in real-time",
       "version": "2.8.1",
@@ -305,8 +1054,8 @@
         "3D View"
       ],
       "archive_url": "./k_tools_view_sync/add-on-k-tools-view-sync-v2.8.1.zip",
-      "archive_size": 68256,
-      "archive_hash": "sha256:b60d7a162af51a9e32a8b67c5ac7a617c040c314e0b9e832cb0258d9423caa8c"
+      "archive_size": 76126,
+      "archive_hash": "sha256:12d60b9fbab0e963b61f9b19d582b3e563dd4642568784a9f2a3a42108e880d9"
     },
     {
       "schema_version": "1.0.0",
