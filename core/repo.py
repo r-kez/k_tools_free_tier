@@ -704,6 +704,35 @@ class RepositoryGenerator:
     footer a:hover {{
       color: white;
     }}
+
+    .btn-donate {{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: white;
+      border: none;
+      padding: 0.65rem 1.5rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(249, 115, 22, 0.25);
+      cursor: pointer;
+      margin-top: 0.75rem;
+      align-self: center;
+      width: fit-content;
+    }}
+
+    .btn-donate:hover {{
+      background: linear-gradient(135deg, #fb923c, #f97316);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+    }}
   </style>
 </head>
 <body>
@@ -733,6 +762,12 @@ class RepositoryGenerator:
         <div class="repo-description">
           <p>Welcome to the official repository for K-Tools free Blender extensions. You can configure Blender to sync and install these addons automatically.</p>
           <p>To use this repository in Blender, copy the URL on the right and add it to <strong>Blender Preferences > Get Extensions > Repository (+)</strong>.</p>
+          <a href="https://kezives.gumroad.com/" target="_blank" class="btn-donate">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            Donate
+          </a>
         </div>
         <div class="repo-installer">
           <span class="repo-installer-title">Blender Repository URL</span>

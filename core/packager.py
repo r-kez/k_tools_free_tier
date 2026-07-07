@@ -17,6 +17,7 @@ IGNORE_PATTERNS = [
     r'\.gitattributes$',
     r'\.idea',
     r'\.vscode',
+    r'scratch',
 ]
 
 def should_ignore(path):
@@ -177,6 +178,36 @@ class AddonPackager:
         target_zip_dir = os.path.join(self.packages_dir, addon_id)
         target_zip_path = os.path.join(target_zip_dir, zip_filename)
         
+        # Copy remaining/previous builds from the addon's project directory
+        import shutil
+        builds_dirs = [
+            os.path.join(os.path.dirname(source_path), "builds"),
+            os.path.join(source_path, "builds")
+        ]
+        
+        copied_extra = []
+        prefix = f"add-on-{addon_id.replace('_', '-')}-v"
+        
+        for builds_dir in builds_dirs:
+            if os.path.exists(builds_dir) and os.path.isdir(builds_dir):
+                for file in os.listdir(builds_dir):
+                    if file.startswith(prefix) and file.endswith(".zip"):
+                        if file == zip_filename:
+                            continue
+                        src_file_path = os.path.join(builds_dir, file)
+                        dest_file_path = os.path.join(target_zip_dir, file)
+                        
+                        if not os.path.exists(dest_file_path) or os.path.getsize(src_file_path) != os.path.getsize(dest_file_path):
+                            try:
+                                os.makedirs(target_zip_dir, exist_ok=True)
+                                shutil.copy2(src_file_path, dest_file_path)
+                                copied_extra.append(file)
+                            except Exception as e:
+                                print(f"Warning: Failed to copy extra build {file}: {e}", file=sys.stderr)
+                                
+        if copied_extra:
+            print(f"  [+] Copied {len(copied_extra)} historical build(s) for {addon_id}: {', '.join(copied_extra)}")
+        
         # Calculate source directory hash
         current_hash = calculate_folder_hash(source_path)
         
@@ -186,6 +217,8 @@ class AddonPackager:
         cached_version = self.cache.get(addon_id, {}).get("version")
         
         if not force and zip_exists and cached_hash == current_hash and cached_version == version:
+            if copied_extra:
+                return True, f"Copied {len(copied_extra)} historical build(s), main package up to date"
             return False, "Already up to date (cached)"
             
         print(f"Packaging {addon['name']} ({addon_id}) version {version}...")
@@ -215,7 +248,8 @@ class AddonPackager:
             }
             self._save_cache()
             
-            return True, f"Successfully built {zip_filename}"
+            extra_msg = f" (copied {len(copied_extra)} historical build(s))" if copied_extra else ""
+            return True, f"Successfully built {zip_filename}{extra_msg}"
             
         except Exception as e:
             return False, f"Failed to build package: {e}"

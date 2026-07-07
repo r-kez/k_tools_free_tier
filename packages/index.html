@@ -510,6 +510,35 @@
     footer a:hover {
       color: white;
     }
+
+    .btn-donate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: white;
+      border: none;
+      padding: 0.65rem 1.5rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(249, 115, 22, 0.25);
+      cursor: pointer;
+      margin-top: 0.75rem;
+      align-self: center;
+      width: fit-content;
+    }
+
+    .btn-donate:hover {
+      background: linear-gradient(135deg, #fb923c, #f97316);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+    }
   </style>
 </head>
 <body>
@@ -539,6 +568,12 @@
         <div class="repo-description">
           <p>Welcome to the official repository for K-Tools free Blender extensions. You can configure Blender to sync and install these addons automatically.</p>
           <p>To use this repository in Blender, copy the URL on the right and add it to <strong>Blender Preferences > Get Extensions > Repository (+)</strong>.</p>
+          <a href="https://kezives.gumroad.com/" target="_blank" class="btn-donate">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            Donate
+          </a>
         </div>
         <div class="repo-installer">
           <span class="repo-installer-title">Blender Repository URL</span>
@@ -569,8 +604,8 @@
           </div>
           <h3 class="card-title">K-Tools Easy Material Replacer</h3>
           <div class="card-version-wrapper">
-            <div class="card-version">v1.0.1 &bull; 26.5 KB</div>
-            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_easy_material_replacer/add-on-k-tools-easy-material-replacer-v1.0.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="26.5 KB" data-compat="4.2.0" data-version="1.0.1">1.0.1 (latest)</option><option value="./k_tools_easy_material_replacer/add-on-k-tools-easy-material-replacer-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="10.9 KB" data-compat="4.2.0" data-version="1.0.0">1.0.0</option></select>
+            <div class="card-version">v1.0.1 &bull; 25.2 KB</div>
+            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_easy_material_replacer/add-on-k-tools-easy-material-replacer-v1.0.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="25.2 KB" data-compat="4.2.0" data-version="1.0.1">1.0.1 (latest)</option><option value="./k_tools_easy_material_replacer/add-on-k-tools-easy-material-replacer-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="10.9 KB" data-compat="4.2.0" data-version="1.0.0">1.0.0</option></select>
           </div>
         </div>
         <p class="card-description">Batch replacement of materials of selected Objets.</p>
@@ -678,7 +713,7 @@
           </div>
           <h3 class="card-title">K-Tools: Kanvas (WIP)</h3>
           <div class="card-version-wrapper">
-            <div class="card-version">v1.0.0 &bull; 49.7 KB</div>
+            <div class="card-version">v1.0.0 &bull; 49.5 KB</div>
             
           </div>
         </div>
@@ -776,8 +811,8 @@
           </div>
           <h3 class="card-title">K-Tools: Mode Highlight</h3>
           <div class="card-version-wrapper">
-            <div class="card-version">v1.1.6 &bull; 38.6 KB</div>
-            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="38.6 KB" data-compat="4.2.0" data-version="1.1.6">1.1.6 (latest)</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="13.0 KB" data-compat="4.2.0" data-version="1.1.5">1.1.5</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.4.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.7 KB" data-compat="4.2.0" data-version="1.1.4">1.1.4</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.3.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.3 KB" data-compat="4.2.0" data-version="1.1.3">1.1.3</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.3 KB" data-compat="4.2.0" data-version="1.1.2">1.1.2</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.2 KB" data-compat="4.2.0" data-version="1.1.0">1.1.0</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.9.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.2 KB" data-compat="4.2.0" data-version="1.0.9">1.0.9</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.8.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="4.6 KB" data-compat="4.2.0" data-version="1.0.8">1.0.8</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.7.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="4.6 KB" data-compat="4.2.0" data-version="1.0.7">1.0.7</option></select>
+            <div class="card-version">v1.1.6 &bull; 13.5 KB</div>
+            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="13.5 KB" data-compat="4.2.0" data-version="1.1.6">1.1.6 (latest)</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="13.0 KB" data-compat="4.2.0" data-version="1.1.5">1.1.5</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.4.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.7 KB" data-compat="4.2.0" data-version="1.1.4">1.1.4</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.3.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.3 KB" data-compat="4.2.0" data-version="1.1.3">1.1.3</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.3 KB" data-compat="4.2.0" data-version="1.1.2">1.1.2</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.2 KB" data-compat="4.2.0" data-version="1.1.0">1.1.0</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.9.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="11.2 KB" data-compat="4.2.0" data-version="1.0.9">1.0.9</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.8.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="4.6 KB" data-compat="4.2.0" data-version="1.0.8">1.0.8</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.7.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="4.6 KB" data-compat="4.2.0" data-version="1.0.7">1.0.7</option><option value="./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.0.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="3.5 KB" data-compat="4.2.0" data-version="1.0.6">1.0.6</option></select>
           </div>
         </div>
         <p class="card-description">Automatically change the header color based on the current mode</p>
@@ -811,7 +846,7 @@
           </div>
           <h3 class="card-title">K-Tools: Outliner & Viewport Assistant (WIP)</h3>
           <div class="card-version-wrapper">
-            <div class="card-version">v1.0.0 &bull; 32.9 KB</div>
+            <div class="card-version">v1.0.0 &bull; 31.6 KB</div>
             
           </div>
         </div>
@@ -839,8 +874,8 @@
           </div>
           <h3 class="card-title">K-Tools: Render Preset Manager</h3>
           <div class="card-version-wrapper">
-            <div class="card-version">v1.3.0 &bull; 82.6 KB</div>
-            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.3.0%20%282%29.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="82.6 KB" data-compat="4.2.0" data-version="1.3.0">1.3.0 (latest)</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.3.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="95.8 KB" data-compat="4.2.0" data-version="1.3.0">1.3.0</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="273.9 KB" data-compat="4.2.0" data-version="1.2.6">1.2.6</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.4.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="273.9 KB" data-compat="4.2.0" data-version="1.2.4">1.2.4</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.3.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="264.2 KB" data-compat="4.2.0" data-version="1.2.3">1.2.3</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="73.3 KB" data-compat="4.2.0" data-version="1.2.2">1.2.2</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="71.4 KB" data-compat="4.2.0" data-version="1.2.1">1.2.1</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="71.7 KB" data-compat="4.2.0" data-version="1.2.0">1.2.0</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.1.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="153.8 KB" data-compat="4.2.0" data-version="1.1.2">1.1.2</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.1.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="53.5 KB" data-compat="4.2.0" data-version="1.1.1">1.1.1</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.9.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="101.7 KB" data-compat="4.2.0" data-version="1.0.9">1.0.9</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.8.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="45.9 KB" data-compat="4.2.0" data-version="1.0.8">1.0.8</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="36.3 KB" data-compat="4.2.0" data-version="1.0.6">1.0.6</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="36.1 KB" data-compat="4.2.0" data-version="1.0.5">1.0.5</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="34.6 KB" data-compat="4.2.0" data-version="1.0.1">1.0.1</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="34.6 KB" data-compat="4.2.0" data-version="1.0.0">1.0.0</option></select>
+            <div class="card-version">v1.3.1 &bull; 92.7 KB</div>
+            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.3.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="92.7 KB" data-compat="4.2.0" data-version="1.3.1">1.3.1 (latest)</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.3.0%20%282%29.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="82.6 KB" data-compat="4.2.0" data-version="1.3.0">1.3.0</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.3.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="92.2 KB" data-compat="4.2.0" data-version="1.3.0">1.3.0</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="273.9 KB" data-compat="4.2.0" data-version="1.2.6">1.2.6</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.4.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="273.9 KB" data-compat="4.2.0" data-version="1.2.4">1.2.4</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.3.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="264.2 KB" data-compat="4.2.0" data-version="1.2.3">1.2.3</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="73.3 KB" data-compat="4.2.0" data-version="1.2.2">1.2.2</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="71.4 KB" data-compat="4.2.0" data-version="1.2.1">1.2.1</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.2.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="71.7 KB" data-compat="4.2.0" data-version="1.2.0">1.2.0</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.1.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="153.8 KB" data-compat="4.2.0" data-version="1.1.2">1.1.2</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.1.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="53.5 KB" data-compat="4.2.0" data-version="1.1.1">1.1.1</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.9.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="101.7 KB" data-compat="4.2.0" data-version="1.0.9">1.0.9</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.8.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="45.9 KB" data-compat="4.2.0" data-version="1.0.8">1.0.8</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="36.3 KB" data-compat="4.2.0" data-version="1.0.6">1.0.6</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="36.1 KB" data-compat="4.2.0" data-version="1.0.5">1.0.5</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="34.6 KB" data-compat="4.2.0" data-version="1.0.1">1.0.1</option><option value="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="34.6 KB" data-compat="4.2.0" data-version="1.0.0">1.0.0</option></select>
           </div>
         </div>
         <p class="card-description">Save and Load Blender's Settings</p>
@@ -855,7 +890,7 @@
         <div class="card-meta">
           <div class="compatibility">Blender <strong>4.2.0+</strong></div>
           <div class="card-actions">
-            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.3.0%20%282%29.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
+            <a href="./k_tools_render_preset_manager/add-on-k-tools-render-preset-manager-v1.3.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -874,8 +909,8 @@
           </div>
           <h3 class="card-title">K-Tools: Sync | Lock Viewport</h3>
           <div class="card-version-wrapper">
-            <div class="card-version">v2.8.1 &bull; 74.3 KB</div>
-            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_view_sync/add-on-k-tools-view-sync-v2.8.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="74.3 KB" data-compat="4.2.0" data-version="2.8.1">2.8.1 (latest)</option><option value="./k_tools_view_sync/add-on-k-tools-view-sync-v2.7.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="45.7 KB" data-compat="4.2.0" data-version="2.7.0">2.7.0</option><option value="./k_tools_view_sync/add-on-k-tools-view-sync-v2.6.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="45.2 KB" data-compat="4.2.0" data-version="2.6.5">2.6.5</option><option value="./k_tools_view_sync/add-on-k-tools-view-sync-v2.6.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="18.9 KB" data-compat="4.2.0" data-version="2.6.0">2.6.0</option></select>
+            <div class="card-version">v2.8.1 &bull; 65.3 KB</div>
+            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_view_sync/add-on-k-tools-view-sync-v2.8.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="65.3 KB" data-compat="4.2.0" data-version="2.8.1">2.8.1 (latest)</option><option value="./k_tools_view_sync/add-on-k-tools-view-sync-v2.7.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="45.7 KB" data-compat="4.2.0" data-version="2.7.0">2.7.0</option><option value="./k_tools_view_sync/add-on-k-tools-view-sync-v2.6.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="45.2 KB" data-compat="4.2.0" data-version="2.6.5">2.6.5</option><option value="./k_tools_view_sync/add-on-k-tools-view-sync-v2.6.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="18.9 KB" data-compat="4.2.0" data-version="2.6.0">2.6.0</option></select>
           </div>
         </div>
         <p class="card-description">Sync or Lock multiple viewports at once in real-time</p>
@@ -913,8 +948,8 @@
           </div>
           <h3 class="card-title">K-Tools: Texture Map Loader</h3>
           <div class="card-version-wrapper">
-            <div class="card-version">v1.6.0 &bull; 46.8 MB</div>
-            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.6.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="46.8 MB" data-compat="4.2.0" data-version="1.6.0">1.6.0 (latest)</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.5.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="3.6 MB" data-compat="4.2.0" data-version="1.5.5">1.5.5</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.5.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="1.1 MB" data-compat="4.2.0" data-version="1.5.0">1.5.0</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.1.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="52.6 MB" data-compat="4.2.0" data-version="1.1.2">1.1.2</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.9.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="768.8 KB" data-compat="4.2.0" data-version="1.0.9">1.0.9</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.7.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="768.8 KB" data-compat="4.2.0" data-version="1.0.8">1.0.8</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="973.9 KB" data-compat="4.2.0" data-version="1.0.6">1.0.6</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="1.4 MB" data-compat="4.2.0" data-version="1.0.5">1.0.5</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="449.5 KB" data-compat="4.2.0" data-version="1.0.0">1.0.0</option></select>
+            <div class="card-version">v1.6.2 &bull; 1.6 MB</div>
+            <select class="version-select" onchange="changeVersion(this)"><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.6.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="1.6 MB" data-compat="4.2.0" data-version="1.6.2">1.6.2 (latest)</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.6.1.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="1.6 MB" data-compat="4.2.0" data-version="1.6.1">1.6.1</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.6.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="9.6 MB" data-compat="4.2.0" data-version="1.6.0">1.6.0</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.5.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="3.6 MB" data-compat="4.2.0" data-version="1.5.5">1.5.5</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.5.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="1.1 MB" data-compat="4.2.0" data-version="1.5.0">1.5.0</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.1.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="52.6 MB" data-compat="4.2.0" data-version="1.1.2">1.1.2</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.9.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="768.8 KB" data-compat="4.2.0" data-version="1.0.9">1.0.9</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.7.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="768.8 KB" data-compat="4.2.0" data-version="1.0.8">1.0.8</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.6.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="973.9 KB" data-compat="4.2.0" data-version="1.0.6">1.0.6</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.5.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="1.4 MB" data-compat="4.2.0" data-version="1.0.5">1.0.5</option><option value="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.0.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" data-size="449.5 KB" data-compat="4.2.0" data-version="1.0.0">1.0.0</option></select>
           </div>
         </div>
         <p class="card-description"> An easy way to load Texture Sets in your Shader Material</p>
@@ -929,7 +964,7 @@
         <div class="card-meta">
           <div class="compatibility">Blender <strong>4.2.0+</strong></div>
           <div class="card-actions">
-            <a href="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.6.0.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
+            <a href="./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.6.2.zip?repository=.%2Findex.json&blender_version_min=4.2.0" class="btn-download">
               Download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -1026,7 +1061,7 @@
           </div>
           <h3 class="card-title">K-Tools: Volume Packing</h3>
           <div class="card-version-wrapper">
-            <div class="card-version">v1.1.0 &bull; 19.6 KB</div>
+            <div class="card-version">v1.1.0 &bull; 18.3 KB</div>
             
           </div>
         </div>
