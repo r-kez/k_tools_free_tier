@@ -379,8 +379,8 @@
         "3D View"
       ],
       "archive_url": "./k_tools_mode_highlight/add-on-k-tools-mode-highlight-v1.1.6.zip",
-      "archive_size": 13855,
-      "archive_hash": "sha256:408b02ad51b4a7c06def1d16be0e037a0043329bdac820af9a35584120f5e58a"
+      "archive_size": 17371,
+      "archive_hash": "sha256:494cf3e5dc14d0416f486ffedb2d449b5823f481f876f4109d9954b58933b1b9"
     },
     {
       "schema_version": "1.0.0",
@@ -1048,6 +1048,52 @@
     },
     {
       "schema_version": "1.0.0",
+      "id": "k_tools_texture_map_loader",
+      "name": "K-Tools: Texture Map Loader",
+      "tagline": " An easy way to load Texture Sets in your Shader Material",
+      "version": "1.6.21",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_texture_map_loader",
+      "permissions": {
+        "files": "Load Node Groups from disk"
+      },
+      "tags": [
+        "Material"
+      ],
+      "archive_url": "./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.6.21.zip",
+      "archive_size": 1383749,
+      "archive_hash": "sha256:9aacac110a4d5954e464cea909902a338fa7e99e9b09115bbc8f9df6384a9908"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "k_tools_texture_map_loader",
+      "name": "K-Tools: Texture Map Loader",
+      "tagline": " An easy way to load Texture Sets in your Shader Material",
+      "version": "1.6.3",
+      "type": "add-on",
+      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.2.0",
+      "website": "https://kezives.gumroad.com/l/k_tools_texture_map_loader",
+      "permissions": {
+        "files": "Load Node Groups from disk"
+      },
+      "tags": [
+        "Material"
+      ],
+      "archive_url": "./k_tools_texture_map_loader/add-on-k-tools-texture-map-loader-v1.6.3.zip",
+      "archive_size": 2699728,
+      "archive_hash": "sha256:a584a5c08f656cb74a26b8ada7356d407924a2d7e7905a5450d302585cb571c1"
+    },
+    {
+      "schema_version": "1.0.0",
       "id": "k_tools_velocity_path",
       "name": "K-Tools: Velocity Path",
       "tagline": "Displays the path and velocity of a desired object.",
@@ -1143,8 +1189,8 @@
         "3D View"
       ],
       "archive_url": "./k_tools_view_sync/add-on-k-tools-view-sync-v2.8.1.zip",
-      "archive_size": 66840,
-      "archive_hash": "sha256:6ad707524c64589df2e46a2baa5721dfb393613d7c8c3e3c637335cf3cd67bc5"
+      "archive_size": 76528,
+      "archive_hash": "sha256:43cdc5923859dd30aa89caa9c170833053f615b72062a808e180bc1338f65f35"
     },
     {
       "schema_version": "1.0.0",
