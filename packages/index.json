@@ -164,26 +164,6 @@
     },
     {
       "schema_version": "1.0.0",
-      "id": "k_tools_lock_viewport_to_object",
-      "name": "K-Tools: Lock Viewport to Object",
-      "tagline": "Makes the Viewport Camera automatically follow a desired object.",
-      "version": "1.0.0",
-      "type": "add-on",
-      "maintainer": "Robert Kezives <kezives3D@gmail.com>",
-      "license": [
-        "SPDX:GPL-3.0-or-later"
-      ],
-      "blender_version_min": "4.2.0",
-      "website": "https://extensions.blender.org/author/1636/",
-      "tags": [
-        "3D View"
-      ],
-      "archive_url": "./k_tools_lock_viewport_to_object/add-on-k-tools-lock-viewport-to-object-v1.0.0.zip",
-      "archive_size": 2867,
-      "archive_hash": "sha256:41b1b8e4c76958fed9455936f4e35aafa517eee096c727184be196cf61c5963d"
-    },
-    {
-      "schema_version": "1.0.0",
       "id": "k_tools_mode_highlight",
       "name": "K-Tools: Mode Highlight",
       "tagline": "Automatically change the header color based on the current mode",
